@@ -1,0 +1,13 @@
+{
+  "title": "Состояние и данные",
+  "tagline": "TanStack Query, Redux Toolkit, Zustand, MobX",
+  "description": "Четыре подхода к одному вопросу: где жить данным приложения. Вы научитесь отличать серверное состояние от клиентского, кэшировать запросы через TanStack Query и выбирать между Zustand, Redux Toolkit и MobX — осознанно, а не по привычке.",
+  "icon": "layers",
+  "tint": "teal",
+  "level": "pro",
+  "youWillBuild": [
+    "Список с загрузкой, ошибкой и кэшированием на TanStack Query",
+    "Хранилище на Zustand и на Redux Toolkit",
+    "Трекер задач с фильтрами и оптимистичными обновлениями"
+  ]
+}

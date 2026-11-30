@@ -1,0 +1,122 @@
+{
+  "slug": "frontend",
+  "title": "Frontend с нуля",
+  "shortTitle": "Frontend",
+  "description": "Восемь бесплатных курсов с домашними заданиями: от первой HTML-страницы до приложения с бэкендом и входом по JWT. Идите по этапам сверху вниз, отмечайте пройденное — прогресс сохраняется в браузере.",
+  "stages": [
+    {
+      "id": "foundation",
+      "title": "Фундамент",
+      "description": "Сначала учимся верстать и оживлять страницы. Каждый урок заканчивается чем-то, что можно показать.",
+      "items": [
+        { "type": "course", "course": "html-css" },
+        { "type": "course", "course": "js-git" },
+        {
+          "type": "milestone",
+          "title": "Сайт в интернете",
+          "description": "Выкладываете свой проект на GitHub Pages и присылаете ссылку вместо «я изучил HTML»."
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Приложения",
+      "description": "Переходим от страниц к интерфейсам из компонентов и приучаемся к типам.",
+      "items": [
+        { "type": "course", "course": "react" },
+        { "type": "course", "course": "typescript" },
+        {
+          "type": "milestone",
+          "title": "Первое SPA",
+          "description": "Приложение на React и TypeScript с несколькими экранами и запросами к серверу."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Инструменты",
+      "description": "Осваиваем сборщик, который стоит почти за каждым современным проектом, и готовые UI-наборы.",
+      "items": [
+        { "type": "course", "course": "vite" },
+        { "type": "course", "course": "ui-kit" }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Данные и состояние",
+      "description": "Учимся держать серверные данные и состояние приложения в порядке.",
+      "items": [
+        { "type": "course", "course": "state" },
+        {
+          "type": "milestone",
+          "title": "Приложение с данными",
+          "description": "Интерфейс, который грузит, кэширует и обновляет данные с сервера без лишнего кода."
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "title": "Бэкенд и вход",
+      "description": "Пишем свой сервер на Node.js и разбираемся, как работает вход по токенам.",
+      "items": [
+        { "type": "course", "course": "jwt-auth" },
+        {
+          "type": "milestone",
+          "title": "Дипломный проект",
+          "description": "Полноценное приложение: React, TypeScript, Vite, UI-кит, запросы и авторизация."
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "type": "link",
+      "title": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/ru/",
+      "note": "Справочник по HTML и CSS",
+      "attachTo": "html-css"
+    },
+    {
+      "type": "link",
+      "title": "Учебник learn.javascript.ru",
+      "url": "https://learn.javascript.ru/",
+      "note": "Лучший учебник по JS на русском",
+      "attachTo": "js-git"
+    },
+    {
+      "type": "note",
+      "text": "Нейросеть — ментор, а не автор вашего кода. Сначала напишите сами, потом просите объяснить.",
+      "attachTo": "js-git"
+    },
+    {
+      "type": "link",
+      "title": "react.dev",
+      "url": "https://react.dev/",
+      "note": "Официальная документация React",
+      "attachTo": "react"
+    },
+    {
+      "type": "note",
+      "text": "TypeScript можно учить параллельно с React: добавляйте типы в каждый новый компонент.",
+      "attachTo": "typescript"
+    },
+    {
+      "type": "link",
+      "title": "Tailwind CSS",
+      "url": "https://tailwindcss.com/docs",
+      "attachTo": "ui-kit"
+    },
+    {
+      "type": "link",
+      "title": "TanStack Query",
+      "url": "https://tanstack.com/query/latest",
+      "attachTo": "state"
+    },
+    {
+      "type": "link",
+      "title": "Introduction to JWT",
+      "url": "https://jwt.io/introduction",
+      "attachTo": "jwt-auth"
+    }
+  ]
+}

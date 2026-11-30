@@ -1,0 +1,13 @@
+{
+  "title": "Tailwind CSS и UI-киты",
+  "tagline": "Быстрые интерфейсы: утилиты, MUI, Chakra, shadcn/ui",
+  "description": "Один курс про четыре инструмента, которые ускоряют вёрстку в разы. Сначала Tailwind CSS и работа с дизайн-токенами, затем три популярных набора компонентов — Material UI, Chakra UI и shadcn/ui. Вы поймёте, чем они отличаются и когда какой брать.",
+  "icon": "palette",
+  "tint": "coral",
+  "level": "core",
+  "youWillBuild": [
+    "Адаптивный лендинг на одном Tailwind",
+    "Формы, таблицы и модальные окна на MUI и Chakra",
+    "Мини-дизайн-систему на shadcn/ui"
+  ]
+}
