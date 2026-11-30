@@ -65,24 +65,28 @@ function Shell() {
   );
 }
 
-const router = createBrowserRouter([
-  {
-    element: <Shell />,
-    // Ошибка в любой части страницы показывает экран в стиле сайта, а не системную заглушку.
-    errorElement: (
-      <Suspense fallback={<Loading full label="Загружаем" />}>
-        <RouteErrorPage />
-      </Suspense>
-    ),
-    children: [
-      { path: '/', element: <RoadmapPage /> },
-      { path: '/course/:course', element: <CoursePage /> },
-      { path: '/course/:course/homework/:homework', element: <HomeworkPage /> },
-      { path: '/course/:course/:lesson', element: <LessonPage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
-  },
-]);
+// На GitHub Pages сайт лежит в /<репозиторий>/ — роутер должен учитывать этот префикс.
+const router = createBrowserRouter(
+  [
+    {
+      element: <Shell />,
+      // Ошибка в любой части страницы показывает экран в стиле сайта, а не системную заглушку.
+      errorElement: (
+        <Suspense fallback={<Loading full label="Загружаем" />}>
+          <RouteErrorPage />
+        </Suspense>
+      ),
+      children: [
+        { path: '/', element: <RoadmapPage /> },
+        { path: '/course/:course', element: <CoursePage /> },
+        { path: '/course/:course/homework/:homework', element: <HomeworkPage /> },
+        { path: '/course/:course/:lesson', element: <LessonPage /> },
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);
 
 export function App() {
   return <RouterProvider router={router} />;

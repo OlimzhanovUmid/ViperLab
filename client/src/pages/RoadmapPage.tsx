@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { TintChip } from '../components/Resources';
 import { ErrorState, Loading, ProgressRing, Reveal } from '../components/State';
 import { RoadmapCanvas } from '../components/roadmap/RoadmapCanvas';
+import { assetUrl } from '../lib/assets';
 import { countLabel, formatHours, LEVEL_LABEL, percent } from '../lib/format';
 import { layoutRoadmap, MARKER_COLORS, type RoadmapLayout } from '../lib/layout';
 import { useTheme } from '../lib/theme';
@@ -241,8 +242,8 @@ export default function RoadmapPage() {
           </div>
           <figure className="hero__art">
             <picture>
-              <source srcSet="/mascot.webp" type="image/webp" />
-              <img src="/mascot.jpg" alt="Гадюка в белом халате и очках сидит за ноутбуком с кодом на экране" width={1200} height={1200} />
+              <source srcSet={assetUrl('mascot.webp')} type="image/webp" />
+              <img src={assetUrl('mascot.jpg')} alt="Гадюка в белом халате и очках сидит за ноутбуком с кодом на экране" width={1200} height={1200} />
             </picture>
           </figure>
         </div>
