@@ -1,0 +1,19 @@
+.nf {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-top: calc(var(--header-h) + 14vh);
+  text-align: center;
+}
+
+.nf__code {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-text);
+}
+
+.nf__text {
+  max-width: 44ch;
+  margin-bottom: 12px;
+  color: var(--fg-muted);
+}
