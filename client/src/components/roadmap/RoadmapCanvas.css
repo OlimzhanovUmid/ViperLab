@@ -1,0 +1,477 @@
+/* Полотно роадмапа. */
+
+.roadmap-canvas {
+  position: relative;
+  height: clamp(540px, 78vh, 860px);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  background: rgb(var(--fg-rgb) / 0.014);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.roadmap-canvas .react-flow {
+  background: transparent;
+  font-family: inherit;
+}
+
+/* Глобальный сброс ограничивает svg шириной родителя. React Flow рисует каждую связь
+   в собственном svg внутри обёртки шириной 0 — для полотна ограничение снимаем. */
+.roadmap-canvas .react-flow svg {
+  max-width: none;
+}
+
+.roadmap-canvas .react-flow__attribution {
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--fg-faint);
+  opacity: 0.7;
+  background: transparent;
+}
+
+.roadmap-canvas .react-flow__attribution a {
+  color: inherit;
+}
+
+.roadmap-canvas .react-flow__node {
+  cursor: pointer;
+}
+
+.roadmap-canvas .react-flow__node-stage {
+  cursor: grab;
+  pointer-events: none;
+}
+
+.trail-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Тропа ---------------------------------------------------------------- */
+
+.trail .react-flow__edge-path {
+  stroke: var(--trail-idle);
+  stroke-width: 5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--dur) var(--ease);
+}
+
+.trail--done .react-flow__edge-path {
+  stroke: var(--trail-done);
+}
+
+.trail--active .react-flow__edge-path {
+  stroke: var(--trail-active);
+  stroke-dasharray: 1 14;
+  animation: trail-flow 0.9s linear infinite;
+}
+
+.trail--extra .react-flow__edge-path {
+  stroke-width: 2.5;
+  stroke-dasharray: 2 9;
+}
+
+.trail--extra.trail--active .react-flow__edge-path {
+  animation: none;
+}
+
+@keyframes trail-flow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* --- Этап ----------------------------------------------------------------- */
+
+.stage {
+  width: 100%;
+  height: 100%;
+  padding: 24px 40px;
+  border-radius: 48px;
+  background: rgb(var(--fg-rgb) / 0.028);
+  border: 1px solid rgb(var(--fg-rgb) / 0.09);
+}
+
+.stage__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.stage__index {
+  flex: none;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+}
+
+.stage__title {
+  font-size: 1.3rem;
+}
+
+.stage__text {
+  margin-top: 3px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+/* --- Карточка курса ------------------------------------------------------- */
+
+.cnode {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 16px 18px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.cnode:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.react-flow__node-course:focus-visible {
+  outline: none;
+}
+
+.react-flow__node-course:focus-visible .cnode {
+  box-shadow: var(--ring), var(--shadow-md);
+}
+
+.cnode[data-selected="true"] {
+  box-shadow: var(--ring), var(--shadow-sm);
+}
+
+.cnode--active {
+  border-color: rgb(var(--accent-rgb) / 0.45);
+}
+
+.cnode--done {
+  background: linear-gradient(var(--accent-softer), var(--accent-softer)), var(--surface);
+  border-color: rgb(var(--accent-rgb) / 0.3);
+}
+
+.cnode__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cnode__index {
+  margin-left: auto;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--fg-faint);
+}
+
+.cnode__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cnode__title {
+  font-size: 1.17rem;
+  line-height: 1.16;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cnode__tagline {
+  margin-top: 5px;
+  font-size: 0.83rem;
+  line-height: 1.42;
+  color: var(--fg-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cnode__meta {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cnode .bar {
+  margin-top: 8px;
+}
+
+.cnode--idle .bar__fill {
+  background: var(--fg-faint);
+}
+
+/* --- Контрольная точка ---------------------------------------------------- */
+
+.mnode {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+}
+
+.mnode__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+.mnode--done .mnode__icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.mnode__title {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.mnode__text {
+  margin-top: 4px;
+  font-size: 0.83rem;
+  line-height: 1.42;
+  color: var(--fg-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- Ссылка и заметка сбоку ----------------------------------------------- */
+
+.lnode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.lnode:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.lnode__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--fg-muted);
+}
+
+.lnode__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lnode__title {
+  font-weight: 550;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lnode__note {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  line-height: 1.35;
+}
+
+.lnode__go {
+  flex: none;
+  color: var(--fg-faint);
+}
+
+.anode {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--warn-soft);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--fg);
+}
+
+.anode__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warn);
+}
+
+/* --- Управление и легенда ------------------------------------------------- */
+
+.canvas-panel {
+  margin: 14px !important;
+}
+
+.canvas-controls {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: rgb(var(--bg-rgb) / 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.canvas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  font-weight: 550;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.canvas-btn:hover {
+  background: var(--surface-3);
+  color: var(--fg);
+}
+
+.canvas-btn--wide {
+  padding: 0 14px;
+}
+
+.canvas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: rgb(var(--bg-rgb) / 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  list-style: none;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+.canvas-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.legend-swatch--point {
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border-color: rgb(var(--accent-rgb) / 0.3);
+}
+
+.legend-swatch--active {
+  width: 26px;
+  height: 5px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--trail-active) 0 3px, transparent 3px 9px);
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .canvas-btn--wide span {
+    display: none;
+  }
+
+  .canvas-btn--wide {
+    padding: 0 9px;
+  }
+
+  .canvas-legend {
+    display: none;
+  }
+
+  .stage {
+    padding: 20px 24px;
+    border-radius: 36px;
+  }
+}
+
+.roadmap-canvas__flow {
+  width: 100%;
+  height: 100%;
+}

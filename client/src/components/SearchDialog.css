@@ -1,0 +1,205 @@
+.sdialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 11vh var(--gutter) var(--gutter);
+  background: rgb(var(--fg-rgb) / 0.26);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: sdialog-fade var(--dur) var(--ease);
+}
+
+.sdialog__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(700px, 100%);
+  max-height: 74vh;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: sdialog-pop var(--dur-slow) var(--ease);
+}
+
+.sdialog__input {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px 20px 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.sdialog__input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.12rem;
+  color: var(--fg);
+  outline: none;
+}
+
+.sdialog__input input::placeholder {
+  color: var(--fg-faint);
+}
+
+.sdialog__close {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: var(--r-sm);
+}
+
+.sdialog__list {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 8px 12px;
+  overscroll-behavior: contain;
+}
+
+.sdialog__hint {
+  padding: 26px 18px;
+  color: var(--fg-muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.sdialog__hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sdialog__group {
+  padding: 12px 6px 4px;
+}
+
+.sdialog__group-title {
+  padding: 0 12px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.sdialog__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: var(--r-md);
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.sdialog__item[data-active="true"] {
+  background: var(--surface-2);
+}
+
+.sdialog__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--accent-softer);
+  color: var(--accent-text);
+}
+
+.sdialog__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sdialog__title {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sdialog__meta {
+  font-size: var(--text-small);
+  color: var(--fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sdialog__go {
+  flex: none;
+  color: var(--fg-faint);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.sdialog__item[data-active="true"] .sdialog__go {
+  opacity: 1;
+}
+
+.sdialog__footer {
+  display: flex;
+  gap: 18px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-caption);
+  color: var(--fg-faint);
+}
+
+.sdialog__footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+@keyframes sdialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sdialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .sdialog {
+    padding-top: 6vh;
+  }
+
+  .sdialog__footer {
+    display: none;
+  }
+}
+
+.sdialog__input input:focus-visible {
+  box-shadow: none;
+  border-radius: 0;
+}
