@@ -1,0 +1,48 @@
+# Публикует сайт на GitHub Pages при каждом push в main и вручную (кнопка Run workflow).
+# В настройках репозитория должен быть включён Pages с источником «GitHub Actions»:
+# Settings → Pages → Build and deployment → Source → GitHub Actions.
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Новая публикация отменяет предыдущую, две одновременно не нужны.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run content:check
+      # Проект-сайт лежит в /<имя-репозитория>/, поэтому базовый адрес сборки зависит от имени.
+      - name: Build the static site
+        run: npm run build:static -- --base="${{ github.event.repository.name }}"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
