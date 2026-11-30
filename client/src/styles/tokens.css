@@ -1,0 +1,177 @@
+/* Дизайн-токены ViperLab. Меняются здесь — интерфейс подтягивает сам. */
+
+:root {
+  color-scheme: light;
+
+  /* Палитра: тёплые нейтрали + один акцент */
+  --bg: #f7f4ee;
+  --bg-rgb: 247 244 238;
+  --surface: #fdfcf9;
+  --surface-2: #f0ece4;
+  --surface-3: #e9e4da;
+  --fg: #1e2321;
+  --fg-rgb: 30 35 33;
+  --fg-muted: #5d6763;
+  --fg-faint: #8b948f;
+
+  --border: rgb(30 35 33 / 0.08);
+  --border-strong: rgb(30 35 33 / 0.14);
+
+  --accent: #2f8f68;
+  --accent-rgb: 47 143 104;
+  --accent-text: #226e4d;
+  --accent-strong: #1c5a3f;
+  --accent-soft: #dff1e8;
+  --accent-softer: #eef7f2;
+  --on-accent: #ffffff;
+
+  /* Тропа роадмапа */
+  --trail-idle: rgb(30 35 33 / 0.13);
+  --trail-done: #2f8f68;
+  --trail-active: #2f8f68;
+  --canvas-dot: rgb(30 35 33 / 0.1);
+
+  --warn: #9a6212;
+  --warn-soft: #fbf1dc;
+  --danger: #b8413a;
+  --danger-soft: #fbe7e4;
+  --info: #2f6fa3;
+  --info-soft: #e3eff8;
+
+  /* Оттенки иконок курсов: фон + цвет */
+  --tint-mint-bg: #dcf2e8;
+  --tint-mint-fg: #1c6747;
+  --tint-sky-bg: #dfeefa;
+  --tint-sky-fg: #1d5c8a;
+  --tint-lilac-bg: #ece5f8;
+  --tint-lilac-fg: #583c9b;
+  --tint-amber-bg: #fbeecf;
+  --tint-amber-fg: #85530a;
+  --tint-coral-bg: #fce5df;
+  --tint-coral-fg: #a23f2a;
+  --tint-teal-bg: #d9f0f0;
+  --tint-teal-fg: #146262;
+  --tint-rose-bg: #f9e1e9;
+  --tint-rose-fg: #982d50;
+  --tint-sand-bg: #f1e9d9;
+  --tint-sand-fg: #6b5634;
+
+  /* Типографика */
+  --font-sans: "Onest Variable", "Onest", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --text-display: clamp(2.6rem, 1.2rem + 5.4vw, 5.1rem);
+  --text-h1: clamp(2rem, 1.3rem + 2.2vw, 3.1rem);
+  --text-h2: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-h3: 1.3rem;
+  --text-lead: clamp(1.06rem, 1rem + 0.3vw, 1.22rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-eyebrow: 0.72rem;
+
+  /* Форма */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-pill: 999px;
+
+  /* Тень: только мягкая и рассеянная */
+  --shadow-sm: 0 1px 2px rgb(30 35 33 / 0.04), 0 10px 28px -16px rgb(30 35 33 / 0.12);
+  --shadow-md: 0 2px 4px rgb(30 35 33 / 0.04), 0 28px 56px -24px rgb(30 35 33 / 0.2);
+  --shadow-lg: 0 4px 8px rgb(30 35 33 / 0.04), 0 48px 96px -32px rgb(30 35 33 / 0.26);
+  --ring: 0 0 0 3px rgb(var(--accent-rgb) / 0.3);
+
+  /* Движение */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 560ms;
+
+  /* Сетка */
+  --page: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --reading: 70ch;
+
+  --header-h: 64px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1a1c1b;
+  --bg-rgb: 26 28 27;
+  --surface: #212423;
+  --surface-2: #272b29;
+  --surface-3: #313634;
+  --fg: #ecebe5;
+  --fg-rgb: 236 235 229;
+  --fg-muted: #a9afab;
+  --fg-faint: #7f8783;
+
+  --border: rgb(236 235 229 / 0.08);
+  --border-strong: rgb(236 235 229 / 0.15);
+
+  --accent: #58c096;
+  --accent-rgb: 88 192 150;
+  --accent-text: #86d9b6;
+  --accent-strong: #a9e6cb;
+  --accent-soft: rgb(88 192 150 / 0.16);
+  --accent-softer: rgb(88 192 150 / 0.08);
+  --on-accent: #10241b;
+
+  --trail-idle: rgb(236 235 229 / 0.15);
+  --trail-done: #58c096;
+  --trail-active: #58c096;
+  --canvas-dot: rgb(236 235 229 / 0.1);
+
+  --warn: #e2b15c;
+  --warn-soft: rgb(226 177 92 / 0.14);
+  --danger: #f08c84;
+  --danger-soft: rgb(240 140 132 / 0.14);
+  --info: #7fb8e8;
+  --info-soft: rgb(127 184 232 / 0.14);
+
+  --tint-mint-bg: rgb(88 192 150 / 0.16);
+  --tint-mint-fg: #8fdcb8;
+  --tint-sky-bg: rgb(127 184 232 / 0.16);
+  --tint-sky-fg: #9ac8ee;
+  --tint-lilac-bg: rgb(186 160 245 / 0.16);
+  --tint-lilac-fg: #c4aef5;
+  --tint-amber-bg: rgb(235 190 110 / 0.16);
+  --tint-amber-fg: #eccb8f;
+  --tint-coral-bg: rgb(240 150 132 / 0.16);
+  --tint-coral-fg: #f2b0a4;
+  --tint-teal-bg: rgb(110 205 200 / 0.16);
+  --tint-teal-fg: #93dcd7;
+  --tint-rose-bg: rgb(240 140 170 / 0.16);
+  --tint-rose-fg: #f2a8be;
+  --tint-sand-bg: rgb(214 196 160 / 0.16);
+  --tint-sand-fg: #ddcaa4;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 28px -16px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.2), 0 28px 56px -24px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.2), 0 48px 96px -32px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+/* Панель кода: тёмная в обеих темах — спокойный контраст для примеров. */
+:root {
+  --code-bg: #1f2322;
+  --code-border: rgb(255 255 255 / 0.08);
+  --code-fg: #e4e7e3;
+  --code-muted: #8d9792;
+}
+
+:root[data-theme="dark"] {
+  --code-bg: #131514;
+  --code-border: rgb(236 235 229 / 0.08);
+}
