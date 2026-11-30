@@ -1,0 +1,8 @@
+# Храним тексты с LF на любой системе: контент парсится регулярками по \n,
+# а бинарники git определяет сам — здесь они перечислены для явности.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
