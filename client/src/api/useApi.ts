@@ -33,9 +33,34 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
+/**
+ * Статический режим (сборка `npm run build:static` для хостинга без Node.js,
+ * например GitHub Pages): сервера нет, и вместо `/api/...` клиент читает те же
+ * данные из файлов `data/...`, которые собирает scripts/build-static.ts.
+ */
+const STATIC = import.meta.env.VITE_STATIC === 'true';
+
+function dataUrl(path: string): string {
+  return STATIC ? `${import.meta.env.BASE_URL}data${path.slice('/api'.length)}.json` : path;
+}
+
+function fetchFailed(): ApiError {
+  return { status: 0, message: 'Не получилось связаться с сервером. Проверьте подключение и попробуйте ещё раз.' };
+}
+
 async function request<T>(path: string): Promise<T> {
-  const response = await fetch(path, { headers: { Accept: 'application/json' } });
-  const text = await response.text();
+  let response: Response;
+  try {
+    response = await fetch(dataUrl(path), { headers: { Accept: 'application/json' } });
+  } catch {
+    throw fetchFailed();
+  }
+  let text: string;
+  try {
+    text = await response.text();
+  } catch {
+    throw fetchFailed();
+  }
   let payload: unknown = null;
   try {
     payload = text ? JSON.parse(text) : null;
@@ -44,9 +69,11 @@ async function request<T>(path: string): Promise<T> {
   }
   if (!response.ok) {
     const body = (payload ?? {}) as { error?: unknown; errors?: unknown };
+    // В статическом режиме на месте отсутствующего файла хостинг отдаёт свою HTML-страницу.
+    const fallback = STATIC ? `Не удалось загрузить данные (код ${response.status})` : `Сервер ответил кодом ${response.status}`;
     const error: ApiError = {
       status: response.status,
-      message: typeof body.error === 'string' ? body.error : `Сервер ответил кодом ${response.status}`,
+      message: typeof body.error === 'string' ? body.error : fallback,
       errors: Array.isArray(body.errors) ? body.errors.map(String) : undefined,
     };
     throw error;
