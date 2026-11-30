@@ -13,6 +13,8 @@
     "dev:server": "tsx watch server/index.ts",
     "build": "npm run typecheck && vite build && tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
+    "build:static": "tsx scripts/build-static.ts",
+    "preview:static": "tsx scripts/serve-static.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
     "content:check": "tsx scripts/check-content.ts",
     "links:check": "tsx scripts/check-links.ts",
