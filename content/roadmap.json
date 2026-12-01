@@ -2,7 +2,7 @@
   "slug": "frontend",
   "title": "Frontend с нуля",
   "shortTitle": "Frontend",
-  "description": "Восемь бесплатных курсов с домашними заданиями: от первой HTML-страницы до приложения с бэкендом и входом по JWT. Идите по этапам сверху вниз, отмечайте пройденное — прогресс сохраняется в браузере.",
+  "description": "Девять бесплатных курсов с домашними заданиями: от первой HTML-страницы до приложения с бэкендом и входом по JWT. Идите по этапам сверху вниз, отмечайте пройденное — прогресс сохраняется в браузере.",
   "stages": [
     {
       "id": "foundation",
@@ -56,14 +56,15 @@
     },
     {
       "id": "fullstack",
-      "title": "Бэкенд и вход",
-      "description": "Пишем свой сервер на Node.js и разбираемся, как работает вход по токенам.",
+      "title": "Бэкенд, вход и Next.js",
+      "description": "Пишем свой сервер на Node.js, разбираемся, как работает вход по токенам, и собираем полноценное приложение на Next.js.",
       "items": [
         { "type": "course", "course": "jwt-auth" },
+        { "type": "course", "course": "next-js" },
         {
           "type": "milestone",
           "title": "Дипломный проект",
-          "description": "Полноценное приложение: React, TypeScript, Vite, UI-кит, запросы и авторизация."
+          "description": "Полноценное приложение на Next.js: серверные данные, формы, UI-кит и авторизация."
         }
       ]
     }
@@ -117,6 +118,13 @@
       "title": "Introduction to JWT",
       "url": "https://jwt.io/introduction",
       "attachTo": "jwt-auth"
+    },
+    {
+      "type": "link",
+      "title": "Next.js Documentation",
+      "url": "https://nextjs.org/docs",
+      "note": "Официальная документация App Router",
+      "attachTo": "next-js"
     }
   ]
 }
