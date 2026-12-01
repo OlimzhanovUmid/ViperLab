@@ -114,7 +114,7 @@ console.log(words); // ["ананас", "груша", "яблоко"]
 const numbers = [12, 5, 8, 130, 44];
 const result = numbers.filter((n) => n > 10).map((n) => n * 2);
 
-console.log(result); // [24, 16, 260, 88]
+console.log(result); // [24, 260, 88]
 ```
 
 Так описание «отбери, преобразуй» читается слева направо как одно предложение.
