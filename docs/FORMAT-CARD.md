@@ -113,3 +113,7 @@ summary: "Одна строка о том, что получится в резу
 - `type` в `resources`: `docs`, `article`, `video`, `course`, `playground`, `tutorial`, `tool`, `book`.
 - Ссылки — только из [проверенного пула](RESOURCES.md).
 - После записи: `npm run content:check <slug курса>` — ошибок быть не должно.
+
+## Перевод на узбекский: `content/uz/`
+
+Та же структура и те же имена файлов, что в оригинале: `content/uz/courses/<курс>/lessons/07-flexbox.md`. Разделы — `## Nazariya`, `## Amaliyot`, `## Oʻz-oʻzini tekshirish`; коллауты — `:::tip Maslahat`, `:::note Eslab qoling`, `:::warning Ehtiyot boʻling`. Код и адреса без изменений, переводятся комментарии и текст примеров. Орфография и глоссарий — в [TRANSLATION-UZ.md](TRANSLATION-UZ.md). После записи: `npm run translations:check <курс>`.

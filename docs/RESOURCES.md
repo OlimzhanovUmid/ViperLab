@@ -17,4 +17,5 @@
 - [vite](resources/vite.md) — 25 ссылок
 - [state](resources/state.md) — 54 ссылок
 - [jwt-auth](resources/jwt-auth.md) — 52 ссылок
+- [next-js](resources/next-js.md) — 53 ссылок
 - [Общее](resources/_common.md) — 17 ссылок
