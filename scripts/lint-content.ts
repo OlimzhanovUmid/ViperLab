@@ -4,12 +4,15 @@ import { readdir, readFile } from 'node:fs/promises';
 /**
  * Мягкая проверка качества контента — не формат, а авторские правила из docs/AUTHORING.md.
  * Ошибок не создаёт, только перечисляет замечания. Код выхода всегда 0.
- *   npm run content:lint            все курсы
+ * Проверяет оригиналы и переводы; у каждого языка свои названия разделов.
+ *   npm run content:lint            все курсы, все языки
  *   npm run content:lint react      один курс
  */
 
-const LESSON_SECTIONS = ['Теория', 'Практика', 'Самопроверка'];
-const HOMEWORK_SECTIONS = ['Задача', 'Что нужно сделать', 'Критерии готовности', 'Как сдать'];
+const SECTIONS: Record<string, { lesson: string[]; homework: string[] }> = {
+  ru: { lesson: ['Теория', 'Практика', 'Самопроверка'], homework: ['Задача', 'Что нужно сделать', 'Критерии готовности', 'Как сдать'] },
+  uz: { lesson: ['Nazariya', 'Amaliyot', "Oʻz-oʻzini tekshirish"], homework: ['Vazifa', 'Nima qilish kerak', 'Tayyorlik mezonlari', 'Qanday topshirish kerak'] },
+};
 const CALLOUT = /^:::(\w+)(.*)$/;
 const EMOJI = /\p{Extended_Pictographic}/u;
 const FENCE = '```';
@@ -48,7 +51,7 @@ const wordCount = (body: string): number => {
   return words;
 };
 
-const checkMarkdown = async (file: string, kind: 'lesson' | 'homework', attached = false) => {
+const checkMarkdown = async (file: string, kind: 'lesson' | 'homework', attached = false, lang = 'ru') => {
   const source = await readFile(file, 'utf8');
   const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
   const where = path.relative(process.cwd(), file).split(path.sep).join('/');
@@ -98,7 +101,7 @@ const checkMarkdown = async (file: string, kind: 'lesson' | 'homework', attached
   if (openCallout) add(where, `коллаут :::${openCallout} не закрыт`);
 
   const sections = sectionsOf(body);
-  const expected = kind === 'lesson' ? LESSON_SECTIONS : HOMEWORK_SECTIONS;
+  const expected = SECTIONS[lang]?.[kind === 'lesson' ? 'lesson' : 'homework'] ?? SECTIONS.ru[kind === 'lesson' ? 'lesson' : 'homework'];
   for (const name of expected) {
     // Домашка внутри урока продолжает его текст, поэтому «Задачу» в ней не требуем.
     if (attached && name === 'Задача') continue;
@@ -117,7 +120,7 @@ async function main(): Promise<void> {
   const only = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
   // Читаем файлы напрямую, а не через загрузчик: так линтер работает и тогда,
   // когда контент ещё пишется и другие курсы не проходят строгую проверку.
-  const root = path.resolve(process.env.CONTENT_DIR ?? 'content', 'courses');
+  const contentRoot = path.resolve(process.env.CONTENT_DIR ?? 'content');
   const markdown = async (dir: string): Promise<string[]> => {
     try {
       return (await readdir(dir)).filter((name) => name.endsWith('.md')).sort().map((name) => path.join(dir, name));
@@ -125,15 +128,24 @@ async function main(): Promise<void> {
       return [];
     }
   };
-  const slugs = only ? [only] : (await readdir(root)).filter((name) => !name.startsWith('.')).sort();
-  for (const slug of slugs) {
-    const lessons = await markdown(path.join(root, slug, 'lessons'));
-    const homework = await markdown(path.join(root, slug, 'homework'));
-    for (const file of lessons) await checkMarkdown(file, 'lesson');
-    for (const file of homework) {
+  // Оригинал — в content/courses, переводы — в content/<язык>/courses.
+  const languages = ['ru'];
+  for (const entry of await readdir(contentRoot, { withFileTypes: true }).catch(() => [])) {
+    if (entry.isDirectory() && /^[a-z]{2}(?:-[a-z]{2})?$/.test(entry.name) && SECTIONS[entry.name]) languages.push(entry.name);
+  }
+  for (const lang of languages) {
+    const root = path.join(contentRoot, lang === 'ru' ? '' : lang, 'courses');
+    const slugs = only ? [only] : (await readdir(root)).filter((name) => !name.startsWith('.')).sort();
+    for (const slug of slugs) {
+      const lessons = await markdown(path.join(root, slug, 'lessons'));
+      const homework = await markdown(path.join(root, slug, 'homework'));
       // Домашка с тем же именем, что урок, — продолжение урока: раздел «Задача» в ней не обязателен.
-      const isAttached = lessons.some((lesson) => path.basename(lesson) === path.basename(file));
-      await checkMarkdown(file, 'homework', isAttached);
+      // В переводе урок может быть ещё не переведён, поэтому сверяемся и с уроками оригинала.
+      const lessonNames = new Set(
+        [...lessons, ...(await markdown(path.join(contentRoot, 'courses', slug, 'lessons')))].map((file) => path.basename(file)),
+      );
+      for (const file of lessons) await checkMarkdown(file, 'lesson', false, lang);
+      for (const file of homework) await checkMarkdown(file, 'homework', lessonNames.has(path.basename(file)), lang);
     }
   }
   if (notes.length === 0) {

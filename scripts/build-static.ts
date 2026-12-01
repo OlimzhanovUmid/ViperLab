@@ -11,7 +11,8 @@ import {
   searchIndex,
   sitePayload,
 } from '../server/content/catalog.js';
-import { loadContent } from '../server/content/loader.js';
+import { loadContent, resolveLocale } from '../server/content/loader.js';
+import { DEFAULT_LANG } from '../shared/schema.js';
 import { baseFromArgs, inferBase } from './base-path.js';
 
 /**
@@ -69,18 +70,23 @@ async function write(relative: string, payload: unknown): Promise<void> {
 }
 
 const { data } = result;
-// Имена файлов повторяют адреса API: /api/courses/react → data/courses/react.json.
-await write('roadmap.json', { ...roadmapPayload(data), warnings: result.warnings });
-await write('site.json', { site: sitePayload(data) });
-await write('search.json', { entries: searchIndex(data) });
-await write('courses.json', { courses: data.courses.map(courseSummary) });
-for (const course of data.courses) {
-  await write(`courses/${course.slug}.json`, { course: coursePayload(course) });
-  for (const lesson of course.lessons) {
-    await write(`courses/${course.slug}/lessons/${lesson.slug}.json`, { lesson: lessonPayload(course, lesson) });
-  }
-  for (const homework of course.homework) {
-    await write(`courses/${course.slug}/homework/${homework.slug}.json`, { homework: homeworkPayload(course, homework) });
+// Отдельный набор файлов для каждого языка; переводимые адреса повторяют API:
+// /api/roadmap → data/roadmap.json, /api/uz/courses/react → data/uz/courses/react.json.
+for (const locale of data.locales) {
+  const localized = resolveLocale(data, locale);
+  const prefix = locale === DEFAULT_LANG ? '' : `${locale}/`;
+  await write(`${prefix}roadmap.json`, { ...roadmapPayload(localized), warnings: result.warnings });
+  await write(`${prefix}site.json`, { site: sitePayload(localized) });
+  await write(`${prefix}search.json`, { entries: searchIndex(localized) });
+  await write(`${prefix}courses.json`, { courses: localized.courses.map(courseSummary) });
+  for (const course of localized.courses) {
+    await write(`${prefix}courses/${course.slug}.json`, { course: coursePayload(course) });
+    for (const lesson of course.lessons) {
+      await write(`${prefix}courses/${course.slug}/lessons/${lesson.slug}.json`, { lesson: lessonPayload(course, lesson) });
+    }
+    for (const homework of course.homework) {
+      await write(`${prefix}courses/${course.slug}/homework/${homework.slug}.json`, { homework: homeworkPayload(course, homework) });
+    }
   }
 }
 
@@ -92,5 +98,12 @@ const redirect =
   'window.location.replace(base+"index.html?p="+encodeURIComponent(route)+(q?"&"+q.slice(1):"")+window.location.hash);})();</script>';
 await writeFile(path.join(clientOut, '404.html'), index.replace('<head>', () => `<head>${redirect}`));
 
-console.log(`[static] готово: ${files} файлов данных в ${path.relative(process.cwd(), dataDir)}, 404.html создан.`);
+// Главная страница языка (/uz/) — копия index.html: иначе хостинг отдаст её через 404.html.
+for (const locale of data.locales) {
+  if (locale === DEFAULT_LANG) continue;
+  await mkdir(path.join(clientOut, locale), { recursive: true });
+  await writeFile(path.join(clientOut, locale, 'index.html'), index);
+}
+
+console.log(`[static] готово: ${files} файлов данных для языков ${data.locales.join(', ')} в ${path.relative(process.cwd(), dataDir)}, 404.html создан.`);
 console.log('[static] проверить локально: npm run preview:static');
