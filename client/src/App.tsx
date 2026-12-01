@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Suspense, lazy } from 'react';
 import { Outlet, useLocation, createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ensure } from './api/useApi';
+import { DEFAULT_LANG, lang, t } from './lib/i18n';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Loading } from './components/State';
@@ -50,12 +51,12 @@ function Shell() {
   return (
     <>
       <a className="skip-link" href="#main">
-        Перейти к содержимому
+        {t('Перейти к содержимому')}
       </a>
       <ScrollManager />
       <Header onSearch={openSearch} onSearchHover={onSearchHover} />
       <main id="main">
-        <Suspense fallback={<Loading full label="Загружаем страницу" />}>
+        <Suspense fallback={<Loading full label={t('Загружаем страницу')} />}>
           <Outlet />
         </Suspense>
       </main>
@@ -65,14 +66,17 @@ function Shell() {
   );
 }
 
-// На GitHub Pages сайт лежит в /<репозиторий>/ — роутер должен учитывать этот префикс.
+// Язык — часть адреса: русский живёт в корне сайта, остальные языки — в /<код>/ (узбекский в /uz/).
+// На GitHub Pages к этому добавляется базовый путь сборки: /ViperLab/uz/.
+const basename = lang === DEFAULT_LANG ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}${lang}`;
+
 const router = createBrowserRouter(
   [
     {
       element: <Shell />,
       // Ошибка в любой части страницы показывает экран в стиле сайта, а не системную заглушку.
       errorElement: (
-        <Suspense fallback={<Loading full label="Загружаем" />}>
+        <Suspense fallback={<Loading full label={t('Загружаем')} />}>
           <RouteErrorPage />
         </Suspense>
       ),
@@ -85,7 +89,7 @@ const router = createBrowserRouter(
       ],
     },
   ],
-  { basename: import.meta.env.BASE_URL },
+  { basename },
 );
 
 export function App() {

@@ -1,16 +1,10 @@
+import { plural, t, type StringKey } from './i18n';
 import type { Difficulty, Level, ResourceType } from '../../../shared/schema';
 
-/** Число с правильной формой слова: plural(3, 'урок', 'урока', 'уроков') → «3 урока». */
-export function plural(count: number, one: string, few: string, many: string): string {
-  const abs = Math.abs(count) % 100;
-  const last = abs % 10;
-  if (abs > 10 && abs < 20) return many;
-  if (last === 1) return one;
-  if (last >= 2 && last <= 4) return few;
-  return many;
-}
+export { plural };
 
-export function countLabel(count: number, one: string, few: string, many: string): string {
+/** Число с формой слова: countLabel(3, 'урок', 'урока', 'уроков') → «3 урока». */
+export function countLabel(count: number, one: StringKey, few: StringKey, many: StringKey): string {
   return `${count} ${plural(count, one, few, many)}`;
 }
 
@@ -18,14 +12,14 @@ export function countLabel(count: number, one: string, few: string, many: string
 export function formatMinutes(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  if (hours === 0) return `${rest} мин`;
-  if (rest === 0) return `${hours} ч`;
-  return `${hours} ч ${rest} мин`;
+  if (hours === 0) return `${rest} ${t('мин')}`;
+  if (rest === 0) return `${hours} ${t('ч')}`;
+  return `${hours} ${t('ч')} ${rest} ${t('мин')}`;
 }
 
 /** 7 → «≈ 7 ч». */
 export function formatHours(hours: number): string {
-  return `≈ ${Math.round(hours)} ч`;
+  return `≈ ${Math.round(hours)} ${t('ч')}`;
 }
 
 export function percent(part: number, total: number): number {
@@ -33,19 +27,20 @@ export function percent(part: number, total: number): number {
   return Math.max(0, Math.min(100, Math.round((part / total) * 100)));
 }
 
-export const LEVEL_LABEL: Record<Level, string> = {
+/** Подписи на языке интерфейса: t(LEVEL_LABEL[course.level]). */
+export const LEVEL_LABEL: Record<Level, StringKey> = {
   starter: 'С нуля',
   core: 'Ядро профессии',
   pro: 'Уверенный уровень',
 };
 
-export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+export const DIFFICULTY_LABEL: Record<Difficulty, StringKey> = {
   easy: 'Легко',
   normal: 'Средне',
   hard: 'Сложно',
 };
 
-export const RESOURCE_TYPE_LABEL: Record<ResourceType, string> = {
+export const RESOURCE_TYPE_LABEL: Record<ResourceType, StringKey> = {
   docs: 'Документация',
   article: 'Статья',
   video: 'Видео',
@@ -56,7 +51,7 @@ export const RESOURCE_TYPE_LABEL: Record<ResourceType, string> = {
   book: 'Книга',
 };
 
-export const RESOURCE_TYPE_LABEL_SHORT: Record<ResourceType, string> = {
+export const RESOURCE_TYPE_LABEL_SHORT: Record<ResourceType, StringKey> = {
   docs: 'Доки',
   article: 'Статья',
   video: 'Видео',

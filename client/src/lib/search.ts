@@ -1,3 +1,4 @@
+import { lang } from './i18n';
 import type { SearchEntry } from '../../../shared/api';
 
 export interface SearchResult {
@@ -5,7 +6,8 @@ export interface SearchResult {
   score: number;
 }
 
-const normalize = (value: string) => value.toLowerCase().replaceAll('ё', 'е');
+// Знаки ʻ ʼ ’ в узбекских словах при поиске не учитываем: «oʻqitish» и «o'qitish» — одно слово.
+const normalize = (value: string) => value.toLowerCase().replaceAll('ё', 'е').replace(/['’‘ʻʼ`]/g, '');
 
 /** Поиск по загруженному индексу: заголовок весит больше тегов, теги — больше текста. */
 export function searchEntries(entries: SearchEntry[], rawQuery: string, limit = 14): SearchResult[] {
@@ -39,6 +41,6 @@ export function searchEntries(entries: SearchEntry[], rawQuery: string, limit = 
     if (matchesAll) results.push({ entry, score });
   }
 
-  results.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title, 'ru'));
+  results.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title, lang));
   return results.slice(0, limit);
 }

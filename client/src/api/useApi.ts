@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import { apiPath, t } from '../lib/i18n';
 
 /**
  * Небольшой кэш запросов с подпиской: данные грузятся один раз,
@@ -37,15 +38,17 @@ function subscribe(listener: () => void): () => void {
  * Статический режим (сборка `npm run build:static` для хостинга без Node.js,
  * например GitHub Pages): сервера нет, и вместо `/api/...` клиент читает те же
  * данные из файлов `data/...`, которые собирает scripts/build-static.ts.
+ * Язык учитывает apiPath: на узбекском это `/api/uz/...` → `data/uz/....json`.
  */
 const STATIC = import.meta.env.VITE_STATIC === 'true';
 
 function dataUrl(path: string): string {
-  return STATIC ? `${import.meta.env.BASE_URL}data${path.slice('/api'.length)}.json` : path;
+  const api = apiPath(path);
+  return STATIC ? `${import.meta.env.BASE_URL}data${api.slice('/api'.length)}.json` : api;
 }
 
 function fetchFailed(): ApiError {
-  return { status: 0, message: 'Не получилось связаться с сервером. Проверьте подключение и попробуйте ещё раз.' };
+  return { status: 0, message: t('Не получилось связаться с сервером. Проверьте подключение и попробуйте ещё раз.') };
 }
 
 async function request<T>(path: string): Promise<T> {
@@ -69,8 +72,9 @@ async function request<T>(path: string): Promise<T> {
   }
   if (!response.ok) {
     const body = (payload ?? {}) as { error?: unknown; errors?: unknown };
-    // В статическом режиме на месте отсутствующего файла хостинг отдаёт свою HTML-страницу.
-    const fallback = STATIC ? `Не удалось загрузить данные (код ${response.status})` : `Сервер ответил кодом ${response.status}`;
+    const fallback = STATIC
+      ? t('Не удалось загрузить данные (код {status})', { status: response.status })
+      : t('Сервер ответил кодом {status}', { status: response.status });
     const error: ApiError = {
       status: response.status,
       message: typeof body.error === 'string' ? body.error : fallback,
