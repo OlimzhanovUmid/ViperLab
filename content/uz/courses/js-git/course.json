@@ -1,0 +1,10 @@
+{
+  "title": "JavaScript + Git",
+  "tagline": "Sahifalarga jon beramiz va kod tarixini saqlashni oʻrganamiz",
+  "description": "JavaScript noldan: oʻzgaruvchilar, funksiyalar, obyektlar, hodisalar va serverga soʻrovlar. Sahifa odam harakatlariga javob berishi uchun kerak boʻlgan hamma narsa. Oxirgi uch dars — Git va GitHub haqida: versiyalarni saqlashni, branchlarda ishlashni va loyihalarni internetga joylashni oʻrganasiz.",
+  "youWillBuild": [
+    "Ballar hisoblanadigan test-viktorina",
+    "Vazifalarni qoʻshish va oʻchirish imkoniyati bilan vazifalar roʻyxati",
+    "Birinchi loyihalar bilan GitHub profili"
+  ]
+}

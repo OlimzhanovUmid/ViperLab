@@ -1,0 +1,10 @@
+{
+  "title": "Node.jsda JWT avtorizatsiyasi",
+  "tagline": "Roʻyxatdan oʻtish, tizimga kirish va himoyalangan marshrutlar — serverdan interfeysgacha",
+  "description": "Node.js va Express asosida backend yozamiz, tokenlar sessiyalardan qanday farq qilishini koʻrib chiqamiz, JWT beramiz va tekshiramiz, marshrutlarni middleware bilan himoya qilamiz va barchasini React-ilovasiga ulaymiz: kirish formasi, tokenlarni saqlash, himoyalangan sahifalar va chiqish.",
+  "youWillBuild": [
+    "Roʻyxatdan oʻtish, tizimga kirish va himoyalangan API bilan server",
+    "Refresh-tokenlar va toʻgʻri chiqish",
+    "Shaxsiy kabinet bilan React-ilova"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  // Перевод site.json: имя остаётся, переводится подпись. Контакты, если появятся, — с названием на узбекском.
+  "name": "ViperLab",
+  "tagline": "Qilishni xohlaganlar uchun frontend boʻyicha bepul kurslar.",
+  "contacts": []
+}

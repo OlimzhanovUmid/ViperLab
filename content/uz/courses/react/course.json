@@ -1,0 +1,10 @@
+{
+  "title": "React",
+  "tagline": "Interfeyslarni komponentlardan yasaymiz",
+  "description": "Interfeyslar uchun asosiy freymvork. Siz komponentlar bilan oʻylashni, holatni boshqarishni, hodisalarga javob berishni, formalar va effektlar bilan ishlashni oʻrganasiz, kurs oxirida esa bir nechta ekranli bir sahifali ilova yasaysiz.",
+  "youWillBuild": [
+    "Qidiruv va filtrlar bilan kartalar katalogi",
+    "Validatsiyali forma",
+    "React Router asosida bir nechta ekranli ilova"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Tailwind CSS va UI kitlar",
+  "tagline": "Tez interfeyslar: utilitlar, MUI, Chakra, shadcn/ui",
+  "description": "Bitta kurs — toʻrtta vosita haqida, ular maket yigʻishni bir necha baravar tezlashtiradi. Avval Tailwind CSS va dizayn tokenlar bilan ishlash, soʻng uchta mashhur komponentlar toʻplami — Material UI, Chakra UI va shadcn/ui. Siz ular qanday farq qilishini va qaysi holatda qaysi birini olishni tushunasiz.",
+  "youWillBuild": [
+    "Faqat Tailwind asosida adaptiv landing",
+    "MUI va Chakra da formalar, jadvallar va modal oynalar",
+    "shadcn/ui asosida mini-dizayn-tizim"
+  ]
+}

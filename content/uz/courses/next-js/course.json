@@ -1,0 +1,10 @@
+{
+  "title": "Next.js",
+  "tagline": "React-komponentlardan — toʻliq funksional ilovagacha",
+  "description": "React uchun freymvork: marshrutlar, maʼlumotlarni yuklash, formalar va API bitta loyihada yashaydi, sahifalar esa serverda render qilinadi. Siz App Router, server komponentlar va Server Actions bilan ishlashni oʻrganasiz, oxirida esa cookie orqali kirishli «Eslatmalar» ilovasini yigʻasiz va uni deploy qilasiz.",
+  "youWillBuild": [
+    "App Router asosida, serverdan maʼlumotlar oladigan koʻp sahifali «Eslatmalar» ilovasi",
+    "Server Actions asosidagi yangi eslatma formasi",
+    "Ilova ichida API va cookie orqali tizimga kirish"
+  ]
+}

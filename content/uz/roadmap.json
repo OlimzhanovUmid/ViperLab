@@ -1,0 +1,69 @@
+{
+  // Перевод roadmap.json. Этапы найдутся по id, контрольные точки — по порядку внутри этапа,
+  // справочники (extras) — по порядку. Адреса не переводятся и здесь не нужны.
+  "title": "Frontend noldan",
+  "shortTitle": "Frontend",
+  "description": "Uy vazifalari bilan toʻqqizta bepul kurs: birinchi HTML-sahifadan torti, backend va JWT orqali kirishga ega ilovagacha. Bosqichlarni yuqoridan pastga oʻting, oʻtilganlarni belgilab boring — progress brauzerda saqlanadi.",
+  "stages": [
+    {
+      "id": "foundation",
+      "title": "Poydevor",
+      "description": "Avval sahifalarni yasashni va ularga harakat berishni oʻrganamiz. Har bir dars koʻrsatadigan narsa bilan tugaydi.",
+      "milestones": [
+        {
+          "title": "Sayt internetda",
+          "description": "Oʻz loyihangizni GitHub Pages-ga joylaysiz va «men HTML oʻrgandim» oʻrniga havolani yuborasiz."
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Ilovalar",
+      "description": "Sahifalardan komponentlardan iborat interfeyslarga oʻtamiz va turlardan foydalanishga oʻrganamiz.",
+      "milestones": [
+        {
+          "title": "Birinchi SPA",
+          "description": "React va TypeScript-da yozilgan, bir nechta ekrani va serverga soʻrovlari bor ilova."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Vositalar",
+      "description": "Deyarli har bir zamonaviy loyiha orqasida turgan bundlerni va tayyor UI-toʻplamlarni oʻzlashtiramiz."
+    },
+    {
+      "id": "data",
+      "title": "Maʼlumotlar va holat",
+      "description": "Server maʼlumotlari va ilova holatini tartibda saqlashni oʻrganamiz.",
+      "milestones": [
+        {
+          "title": "Maʼlumotlar bilan ishlaydigan ilova",
+          "description": "Serverdan maʼlumotlarni ortiqcha kodsiz yuklaydigan, keshtaydigan va yangilaydigan interfeys."
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "title": "Backend, kirish va Next.js",
+      "description": "Node.js-da oʻz serverimizni yozamiz, token orqali kirish qanday ishlashini tushunamiz va Next.js-da toʻliq ilova yigʻamiz.",
+      "milestones": [
+        {
+          "title": "Diplom loyihasi",
+          "description": "Next.js-da toʻliq qadrlangan ilova: server maʼlumotlari, formalar, UI-kit va avtorizatsiya."
+        }
+      ]
+    }
+  ],
+  "extras": [
+    { "note": "HTML va CSS boʻyicha qoʻllanma" },
+    { "title": "JS qoʻllanmasi", "note": "learn.javascript.ru: JS boʻyicha rus tilidagi eng yaxshi qoʻllanma" },
+    { "text": "Neyrotarmoq — mentor, kodingiz muallifi emas. Avval oʻzingiz yozing, keyin tushuntirib berishini soʻrang." },
+    { "note": "React rasmiy hujjatlari" },
+    { "text": "TypeScript-ni React bilan parallel oʻrganish mumkin: har bir yangi komponentga turlarni qoʻshing." },
+    {},
+    {},
+    {},
+    { "note": "App Router rasmiy hujjatlari" }
+  ]
+}

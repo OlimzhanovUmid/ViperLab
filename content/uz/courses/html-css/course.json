@@ -1,0 +1,10 @@
+{
+  "title": "HTML + CSS",
+  "tagline": "Boʻsh fayldan koʻrsatishdan uyalmaydigan saytgacha",
+  "description": "Ikki til — bitta kursda. Biz HTMLni CSSdan ajratib oʻrganmaymiz: birinchi darsdan boshlab siz haqiqiy sahifalarni qurib, darhol bezaysiz — oʻzingiz haqingizdagi vizitka saytdan tortib, menyu, forma va animatsiyaga ega adaptiv saytgacha.",
+  "youWillBuild": [
+    "Oʻzingiz haqingizdagi vizitka sayt",
+    "Galereya va kartochkalar bilan loyiha sahifasi",
+    "Adaptiv gamburger-menyu va aloqa formasi"
+  ]
+}

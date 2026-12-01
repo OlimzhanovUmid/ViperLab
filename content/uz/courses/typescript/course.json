@@ -1,0 +1,10 @@
+{
+  "title": "TypeScript",
+  "tagline": "Ishga tushirishdan oldin xatolarni ushlaydigan turlar",
+  "description": "JavaScript ustiga qurilgan qoʻshimcha boʻlib, kod brauzerda ishdan chiqishidan oldin tekshiradi. Siz bazaviy turlar, interfeyslar, generiklarni oʻzlashtirasiz va React komponentlarini hamda server javoblarini turlashtirishni oʻrganasiz.",
+  "youWillBuild": [
+    "Turlashtirilgan utilitlar kutubxonasi",
+    "Turlashtirilgan proplar va hodisalarga ega React komponentlari",
+    "Haqiqiy API javoblari uchun turlar"
+  ]
+}

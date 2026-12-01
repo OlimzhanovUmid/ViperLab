@@ -1,0 +1,10 @@
+{
+  "title": "Holat va maʼlumotlar",
+  "tagline": "TanStack Query, Redux Toolkit, Zustand, MobX",
+  "description": "Bitta savolga toʻrtta yondashuv: ilova maʼlumotlari qayerda yashashi kerak. Siz server holatini klient holatidan ajratishni, soʻrovlarni TanStack Query orqali keshlashni va Zustand, Redux Toolkit va MobX oʻrtasida — odatga koʻra emas, ongli ravishda — tanlashni oʻrganasiz.",
+  "youWillBuild": [
+    "TanStack Queryda yuklanish, xato va keshlash bilan roʻyxat",
+    "Zustand va Redux Toolkitda store",
+    "Filtrlar va optimistik yangilanishlar bilan vazifalar trekeri"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Vite",
+  "tagline": "Loyihangizni bir soniyadan kam vaqtda ishga tushiradigan vosita",
+  "description": "Bundler va dev-server — deyarli har bir yangi frontend loyihasi shu asosda quriladi. Siz bundler nima uchun kerakligini, vite.config, muhit oʻzgaruvchilari va proxy qanday sozlanishini hamda ilovani joylash uchun qanday build qilishni koʻrib chiqasiz.",
+  "youWillBuild": [
+    "Aliaslar va ulangan plaginlarga ega loyiha",
+    "Dev va production uchun oʻzgaruvchilar bilan sozlama",
+    "Build qilingan va internetga joylangan ilova"
+  ]
+}
