@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { isUntranslated, t } from '../../lib/i18n';
 import type { HomeworkSummary } from '../../../../shared/api';
 import { Icon } from '../Icon';
 import LazyMarkdown from '../markdown/LazyMarkdown';
@@ -21,7 +22,7 @@ export function HomeworkBlock({ homework, docKey, eyebrow, headingLevel = 2 }: P
   const done = Math.min(total, (progress.checks[docKey] ?? []).filter((index) => index < total).length);
   const value = percent(done, total);
   const Heading = `h${headingLevel}` as 'h1' | 'h2';
-  const meta = [DIFFICULTY_LABEL[homework.difficulty], formatMinutes(homework.estimate)].join(' · ');
+  const meta = [t(DIFFICULTY_LABEL[homework.difficulty]), formatMinutes(homework.estimate)].join(' · ');
 
   return (
     <div className="hw">
@@ -30,12 +31,15 @@ export function HomeworkBlock({ homework, docKey, eyebrow, headingLevel = 2 }: P
           <Icon name="checkCircle" size={24} />
         </span>
         <div className="hw__intro">
-          <p className="eyebrow">{eyebrow ? `${eyebrow} · ${meta}` : `Домашнее задание · ${meta}`}</p>
-          <Heading className="hw__title">{homework.title}</Heading>
+          <p className="eyebrow">{eyebrow ? `${eyebrow} · ${meta}` : t('Домашнее задание · {meta}', { meta })}</p>
+          <Heading className="hw__title">
+            {homework.title}
+            {isUntranslated(homework.lang) ? <span className="pill">RU</span> : null}
+          </Heading>
           {homework.summary ? <p className="hw__summary">{homework.summary}</p> : null}
         </div>
         {total > 0 ? (
-          <div className="hw__progress" aria-label={`Выполнено ${done} из ${total}`}>
+          <div className="hw__progress" aria-label={t('Выполнено {done} из {total}', { done, total })}>
             <span className="mono hw__count">
               {done} / {total}
             </span>

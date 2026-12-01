@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { t } from '../../lib/i18n';
 
 const Markdown = lazy(() => import('./Markdown'));
 
@@ -13,7 +14,7 @@ export default function LazyMarkdown({ source, docKey }: Props) {
   return (
     <Suspense
       fallback={
-        <div className="prose-skeleton" role="status" aria-label="Готовим текст урока">
+        <div className="prose-skeleton" role="status" aria-label={t("Готовим текст урока")}>
           <span />
           <span />
           <span />

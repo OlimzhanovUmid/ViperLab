@@ -13,6 +13,7 @@ import { headingsOf } from '../lib/markdown';
 import { isLessonDone, toggleLesson, useProgress } from '../lib/progress';
 import { Crumbs, homeworkDocKey } from './CoursePage';
 import './learn.css';
+import { isUntranslated, t } from '../lib/i18n';
 
 export default function LessonPage() {
   const { course: courseSlug, lesson: lessonSlug } = useParams();
@@ -27,18 +28,18 @@ export default function LessonPage() {
   const headings = useMemo(() => (info ? headingsOf(info.body) : []), [info]);
   const done = info ? isLessonDone(progress, info.courseSlug, info.slug) : false;
 
-  if (pending) return <Loading full label="Загружаем урок" />;
+  if (pending) return <Loading full label={t("Загружаем урок")} />;
   if (error || !info) {
     return (
       <div className="container learn-page learn-page--center">
         <ErrorState
-          title={error?.status === 404 ? 'Урок не найден' : 'Не удалось загрузить урок'}
-          text={error?.status === 404 ? 'Возможно, урок переименовали или в адресе опечатка.' : error?.message}
+          title={error?.status === 404 ? t('Урок не найден') : t('Не удалось загрузить урок')}
+          text={error?.status === 404 ? t('Возможно, урок переименовали или в адресе опечатка.') : error?.message}
           details={error?.errors}
           onRetry={error?.status === 404 ? undefined : reload}
         />
         <Link className="btn btn--ghost btn--sm" to={`/course/${courseSlug}`}>
-          К курсу
+          {t("К курсу")}
         </Link>
       </div>
     );
@@ -53,9 +54,9 @@ export default function LessonPage() {
       <div className="container">
         <Crumbs
           items={[
-            { label: 'Роадмап', to: '/' },
+            { label: t('Роадмап'), to: '/' },
             { label: info.courseTitle, to: coursePath },
-            { label: `Урок ${String(info.number).padStart(2, '0')}` },
+            { label: t('Урок {number}', { number: String(info.number).padStart(2, '0') }) },
           ]}
         />
       </div>
@@ -69,13 +70,13 @@ export default function LessonPage() {
             onClick={() => setNavOpen((open) => !open)}
           >
             <Icon name="list" size={18} />
-            Уроки курса
+            {t("Уроки курса")}
             <span className="mono lesson-nav__count">
               {lessons.filter((lesson) => isLessonDone(progress, info.courseSlug, lesson.slug)).length}/{lessons.length || '…'}
             </span>
             <Icon name="chevronDown" size={18} className="lesson-nav__chevron" />
           </button>
-          <nav className="lesson-nav__panel" aria-label="Уроки курса">
+          <nav className="lesson-nav__panel" aria-label={t("Уроки курса")}>
             <ol>
               {lessons.map((lesson) => {
                 const lessonDone = isLessonDone(progress, info.courseSlug, lesson.slug);
@@ -103,12 +104,15 @@ export default function LessonPage() {
         <article className="lesson">
           <header className="lesson__head">
             <p className="eyebrow">
-              Урок {String(info.number).padStart(2, '0')} · {formatMinutes(info.duration)}
+              {t('Урок {number}', { number: String(info.number).padStart(2, '0') })} · {formatMinutes(info.duration)}
             </p>
             <h1 className="lesson__title">{info.title}</h1>
             <p className="lesson__summary">{info.summary}</p>
+            {isUntranslated(info.lang) ? (
+              <p className="lesson__summary">{t('Этот урок ещё не переведён — показан русский текст.')}</p>
+            ) : null}
             {info.tags.length > 0 ? (
-              <ul className="lesson__tags" aria-label="Теги">
+              <ul className="lesson__tags" aria-label={t("Теги")}>
                 {info.tags.map((tag) => (
                   <li key={tag} className="pill">
                     {tag}
@@ -126,12 +130,12 @@ export default function LessonPage() {
                 <span className="btn__icon" aria-hidden="true">
                   <Icon name={done ? 'check' : 'checkCircle'} size={18} />
                 </span>
-                <span>{done ? 'Урок пройден' : 'Отметить пройденным'}</span>
+                <span>{done ? t('Урок пройден') : t('Отметить пройденным')}</span>
               </button>
               {info.homework ? (
                 <a className="btn btn--ghost" href="#homework">
                   <Icon name="checkCircle" size={18} />
-                  Домашнее задание
+                  {t("Домашнее задание")}
                 </a>
               ) : null}
             </div>
@@ -141,23 +145,23 @@ export default function LessonPage() {
 
           {info.resources.length > 0 ? (
             <section id={resourcesId} className="lesson__resources" aria-labelledby="materials-title">
-              <h2 id="materials-title">Материалы к уроку</h2>
+              <h2 id="materials-title">{t("Материалы к уроку")}</h2>
               <ResourceList resources={info.resources} />
             </section>
           ) : null}
 
           {info.homework ? (
-            <section id="homework" className="lesson__homework" aria-label="Домашнее задание">
+            <section id="homework" className="lesson__homework" aria-label={t("Домашнее задание")}>
               <HomeworkBlock homework={info.homework} docKey={homeworkDocKey(info.courseSlug, info.slug, info.homework.slug)} />
             </section>
           ) : null}
 
-          <nav className="pager" aria-label="Соседние уроки">
+          <nav className="pager" aria-label={t("Соседние уроки")}>
             {info.prev ? (
               <Link to={`${coursePath}/${info.prev.slug}`} className="pager__link pager__link--prev">
                 <Icon name="arrowLeft" size={18} />
                 <span>
-                  <span className="pager__label">Предыдущий урок</span>
+                  <span className="pager__label">{t("Предыдущий урок")}</span>
                   <span className="pager__title">{info.prev.title}</span>
                 </span>
               </Link>
@@ -165,7 +169,7 @@ export default function LessonPage() {
               <Link to={coursePath} className="pager__link pager__link--prev">
                 <Icon name="arrowLeft" size={18} />
                 <span>
-                  <span className="pager__label">К курсу</span>
+                  <span className="pager__label">{t("К курсу")}</span>
                   <span className="pager__title">{info.courseTitle}</span>
                 </span>
               </Link>
@@ -173,7 +177,7 @@ export default function LessonPage() {
             {info.next ? (
               <Link to={`${coursePath}/${info.next.slug}`} className="pager__link pager__link--next">
                 <span>
-                  <span className="pager__label">Следующий урок</span>
+                  <span className="pager__label">{t("Следующий урок")}</span>
                   <span className="pager__title">{info.next.title}</span>
                 </span>
                 <Icon name="arrowRight" size={18} />
@@ -181,16 +185,16 @@ export default function LessonPage() {
             ) : info.homework ? (
               <a href="#homework" className="pager__link pager__link--next">
                 <span>
-                  <span className="pager__label">Это последний урок</span>
-                  <span className="pager__title">Домашнее задание</span>
+                  <span className="pager__label">{t("Это последний урок")}</span>
+                  <span className="pager__title">{t("Домашнее задание")}</span>
                 </span>
                 <Icon name="arrowRight" size={18} />
               </a>
             ) : (
               <Link to="/" className="pager__link pager__link--next">
                 <span>
-                  <span className="pager__label">Курс завершён</span>
-                  <span className="pager__title">Вернуться на карту</span>
+                  <span className="pager__label">{t("Курс завершён")}</span>
+                  <span className="pager__title">{t("Вернуться на карту")}</span>
                 </span>
                 <Icon name="arrowRight" size={18} />
               </Link>
@@ -198,8 +202,8 @@ export default function LessonPage() {
           </nav>
         </article>
 
-        <aside className="toc" aria-label="Содержание урока">
-          <p className="toc__title">В уроке</p>
+        <aside className="toc" aria-label={t("Содержание урока")}>
+          <p className="toc__title">{t("В уроке")}</p>
           <ol>
             {headings.map((heading) => (
               <li key={heading.id} className={heading.level === 3 ? 'is-sub' : undefined}>
@@ -208,12 +212,12 @@ export default function LessonPage() {
             ))}
             {info.resources.length > 0 ? (
               <li>
-                <a href={`#${resourcesId}`}>Материалы</a>
+                <a href={`#${resourcesId}`}>{t("Материалы")}</a>
               </li>
             ) : null}
             {info.homework ? (
               <li>
-                <a href="#homework">Домашнее задание</a>
+                <a href="#homework">{t("Домашнее задание")}</a>
               </li>
             ) : null}
           </ol>

@@ -6,6 +6,7 @@ import { exportProgress, importProgress, resetAllProgress, useProgress } from '.
 import { Logo } from './Logo';
 import { Icon } from './Icon';
 import './Footer.css';
+import { t } from '../lib/i18n';
 
 export function Footer() {
   const progress = useProgress();
@@ -36,7 +37,7 @@ export function Footer() {
   };
 
   const onReset = () => {
-    if (window.confirm('Сбросить весь прогресс: отмеченные уроки и чекбоксы домашек? Действие нельзя отменить.')) {
+    if (window.confirm(t('Сбросить весь прогресс: отмеченные уроки и чекбоксы домашек? Действие нельзя отменить.'))) {
       resetAllProgress();
       navigate(0);
     }
@@ -47,27 +48,27 @@ export function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <Logo />
-          <p className="footer__text">{site?.tagline ?? 'Бесплатные курсы по фронтенду для тех, кто хочет делать.'}</p>
-          <p className="footer__text">Уроки и домашние задания открыты всем, прогресс хранится в вашем браузере — регистрация не нужна.</p>
+          <p className="footer__text">{site?.tagline ?? t('Бесплатные курсы по фронтенду для тех, кто хочет делать.')}</p>
+          <p className="footer__text">{t("Уроки и домашние задания открыты всем, прогресс хранится в вашем браузере — регистрация не нужна.")}</p>
         </div>
 
-        <nav className="footer__nav" aria-label="Ссылки в подвале">
-          <p className="footer__heading">Разделы</p>
-          <Link to="/">Роадмап</Link>
-          <Link to="/#courses">Курсы</Link>
-          <Link to="/#how">Как заниматься</Link>
+        <nav className="footer__nav" aria-label={t("Ссылки в подвале")}>
+          <p className="footer__heading">{t("Разделы")}</p>
+          <Link to="/">{t("Роадмап")}</Link>
+          <Link to="/#courses">{t("Курсы")}</Link>
+          <Link to="/#how">{t("Как заниматься")}</Link>
         </nav>
 
         <div className="footer__nav">
-          <p className="footer__heading">Прогресс</p>
+          <p className="footer__heading">{t("Прогресс")}</p>
           <button type="button" onClick={onDownload} disabled={!hasProgress}>
-            Скачать файл
+            {t("Скачать файл")}
           </button>
           <button type="button" onClick={() => fileRef.current?.click()}>
-            Загрузить файл
+            {t("Загрузить файл")}
           </button>
           <button type="button" className="footer__danger" onClick={onReset} disabled={!hasProgress}>
-            Сбросить всё
+            {t("Сбросить всё")}
           </button>
           <input
             ref={fileRef}
@@ -84,8 +85,8 @@ export function Footer() {
         </div>
 
         {site && site.contacts.length > 0 ? (
-          <nav className="footer__nav footer__nav--wide" aria-label="Обратная связь">
-            <p className="footer__heading">Обратная связь</p>
+          <nav className="footer__nav footer__nav--wide" aria-label={t("Обратная связь")}>
+            <p className="footer__heading">{t("Обратная связь")}</p>
             {site.contacts.map((contact) => (
               <a key={contact.url} href={contact.url} target="_blank" rel="noopener noreferrer" className="footer__link">
                 {contact.title}
@@ -99,7 +100,7 @@ export function Footer() {
         <span className="mono">
           © {new Date().getFullYear()} {site?.name ?? 'ViperLab'}
         </span>
-        <span>Уроки и задания — Markdown и JSON в папке content/.</span>
+        <span>{t("Уроки и задания — Markdown и JSON в папке content/.")}</span>
       </div>
     </footer>
   );

@@ -6,8 +6,9 @@ import { searchEntries } from '../lib/search';
 import { countLabel } from '../lib/format';
 import { Icon } from './Icon';
 import './SearchDialog.css';
+import { t } from '../lib/i18n';
 
-const TYPE_LABEL = { lesson: 'Уроки', homework: 'Домашние задания', course: 'Курсы' } as const;
+const TYPE_LABEL = { lesson: t('Уроки'), homework: t('Домашние задания'), course: t('Курсы') } as const;
 
 function entryPath(entry: SearchEntry): string {
   if (entry.type === 'lesson') return `/course/${entry.courseSlug}/${entry.slug}`;
@@ -73,35 +74,35 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="sdialog" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()} onKeyDown={onKeyDown}>
-      <div className="sdialog__panel" role="dialog" aria-modal="true" aria-label="Поиск по курсам">
+      <div className="sdialog__panel" role="dialog" aria-modal="true" aria-label={t("Поиск по курсам")}>
         <div className="sdialog__input">
           <Icon name="search" size={22} />
           <input
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Урок, тема или тег — например, «flexbox» или «промисы»"
-            aria-label="Что ищем?"
+            placeholder={t("Урок, тема или тег — например, «flexbox» или «промисы»")}
+            aria-label={t("Что ищем?")}
             autoComplete="off"
             spellCheck={false}
           />
-          <button type="button" className="sdialog__close" onClick={onClose} aria-label="Закрыть поиск">
+          <button type="button" className="sdialog__close" onClick={onClose} aria-label={t("Закрыть поиск")}>
             <kbd>Esc</kbd>
           </button>
         </div>
 
         <div className="sdialog__list" ref={listRef}>
           {!data ? (
-            <p className="sdialog__hint">Собираем указатель уроков…</p>
+            <p className="sdialog__hint">{t("Собираем указатель уроков…")}</p>
           ) : query.trim() === '' ? (
             <div className="sdialog__hint">
               <p>
-                Здесь {countLabel(data.entries.filter((entry) => entry.type === 'lesson').length, 'урок', 'урока', 'уроков')} и{' '}
+                {t('Здесь')} {countLabel(data.entries.filter((entry) => entry.type === 'lesson').length, 'урок', 'урока', 'уроков')} {t('и')}{' '}
                 {countLabel(data.entries.filter((entry) => entry.type === 'homework').length, 'домашнее задание', 'домашних задания', 'домашних заданий')}.
-                Начните вводить слово.
+                {t("Начните вводить слово.")}
               </p>
               <div className="sdialog__hints">
-                {['flexbox', 'промисы', 'дженерики', 'zustand', 'refresh'].map((hint) => (
+                {['flexbox', t('промисы'), t('дженерики'), 'zustand', 'refresh'].map((hint) => (
                   <button key={hint} type="button" className="pill pill--interactive" onClick={() => setQuery(hint)}>
                     {hint}
                   </button>
@@ -109,7 +110,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
               </div>
             </div>
           ) : results.length === 0 ? (
-            <p className="sdialog__hint">Ничего не нашлось. Попробуйте другое слово или английское название темы.</p>
+            <p className="sdialog__hint">{t("Ничего не нашлось. Попробуйте другое слово или английское название темы.")}</p>
           ) : (
             groups.map((group) => (
               <div key={group.type} className="sdialog__group">
@@ -130,8 +131,8 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
                       <span className="sdialog__title">{entry.title}</span>
                       <span className="sdialog__meta">
                         {entry.courseTitle}
-                        {entry.type === 'homework' ? ' · домашнее задание' : ''}
-                        {entry.type === 'lesson' ? ` · урок ${String(entry.number).padStart(2, '0')}` : ''}
+                        {entry.type === 'homework' ? ` · ${t('домашнее задание')}` : ''}
+                        {entry.type === 'lesson' ? t(' · урок {number}', { number: String(entry.number).padStart(2, '0') }) : ''}
                       </span>
                     </span>
                     <Icon name="arrowUpRight" size={18} className="sdialog__go" />
@@ -145,10 +146,10 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         <div className="sdialog__footer">
           <span>
             <kbd>↑</kbd>
-            <kbd>↓</kbd> выбирать
+            <kbd>↓</kbd> {t('выбирать')}
           </span>
           <span>
-            <kbd>Enter</kbd> открыть
+            <kbd>Enter</kbd> {t('открыть')}
           </span>
         </div>
       </div>

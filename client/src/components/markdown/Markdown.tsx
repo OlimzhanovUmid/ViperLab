@@ -9,6 +9,7 @@ import { isChecked, setCheck, useProgress } from '../../lib/progress';
 import { slugify, taskIndex } from '../../lib/markdown';
 import { remarkCallouts } from './remarkCallouts';
 import './Markdown.css';
+import { t } from '../../lib/i18n';
 
 type HastProps = ExtraProps & { children?: ReactNode };
 
@@ -28,11 +29,11 @@ const classListOf = (node: Element | undefined): string[] =>
   node && Array.isArray(node.properties.className) ? (node.properties.className as string[]) : [];
 
 const CALLOUT: Record<string, { icon: IconName; label: string }> = {
-  tip: { icon: 'bulb', label: 'Совет' },
-  note: { icon: 'info', label: 'Запомни' },
-  warning: { icon: 'alert', label: 'Осторожно' },
-  task: { icon: 'target', label: 'Потренируйтесь' },
-  definition: { icon: 'book', label: 'Термин' },
+  tip: { icon: 'bulb', label: t('Совет') },
+  note: { icon: 'info', label: t('Запомни') },
+  warning: { icon: 'alert', label: t('Осторожно') },
+  task: { icon: 'target', label: t('Потренируйтесь') },
+  definition: { icon: 'book', label: t('Термин') },
 };
 
 interface CalloutProps {
@@ -79,10 +80,10 @@ function CodeBlock({ node, children }: HastProps) {
   return (
     <figure className="code">
       <figcaption className="code__bar">
-        <span className="code__title">{title || (lang ? `код · ${lang}` : 'код')}</span>
+        <span className="code__title">{title || (lang ? t('код · {lang}', { lang }) : t('код'))}</span>
         <button type="button" className="code__copy" onClick={() => void copy()}>
           <Icon name={copied ? 'check' : 'copy'} size={15} />
-          {copied ? 'Скопировано' : 'Копировать'}
+          {copied ? t('Скопировано') : t('Копировать')}
         </button>
       </figcaption>
       <pre>

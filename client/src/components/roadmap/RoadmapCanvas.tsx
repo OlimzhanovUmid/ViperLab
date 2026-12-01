@@ -21,6 +21,7 @@ import { startWidthOf, type ViperEdge, type ViperNode } from '../../lib/layout';
 import { Icon } from '../Icon';
 import { TintChip } from '../Resources';
 import './RoadmapCanvas.css';
+import { isUntranslated, t } from '../../lib/i18n';
 
 /**
  * Полотно роадмапа на React Flow.
@@ -53,7 +54,10 @@ function CourseNode({ data, selected }: NodeProps<ViperNode>) {
           {status === 'done' ? <Icon name="checkCircle" size={19} /> : percent > 0 ? `${percent}%` : null}
         </span>
       </div>
-      <h3 className="cnode__title">{course.title}</h3>
+      <h3 className="cnode__title">
+        {course.title}
+        {isUntranslated(course.lang) ? <span className="pill">RU</span> : null}
+      </h3>
       <p className="cnode__tagline">{course.tagline}</p>
       <p className="cnode__meta">
         {countLabel(course.lessonCount, 'урок', 'урока', 'уроков')}
@@ -151,11 +155,11 @@ function CanvasControls({ onFitStart }: { onFitStart: () => void }) {
   const { zoomIn, zoomOut, fitView } = useReactFlow();
   return (
     <Panel position="top-right" className="canvas-panel">
-      <div className="canvas-controls" role="toolbar" aria-label="Управление полотном">
-        <button type="button" className="canvas-btn" onClick={() => void zoomIn({ duration: 420 })} aria-label="Приблизить">
+      <div className="canvas-controls" role="toolbar" aria-label={t("Управление полотном")}>
+        <button type="button" className="canvas-btn" onClick={() => void zoomIn({ duration: 420 })} aria-label={t("Приблизить")}>
           <Icon name="zoomIn" size={18} />
         </button>
-        <button type="button" className="canvas-btn" onClick={() => void zoomOut({ duration: 420 })} aria-label="Отдалить">
+        <button type="button" className="canvas-btn" onClick={() => void zoomOut({ duration: 420 })} aria-label={t("Отдалить")}>
           <Icon name="zoomOut" size={18} />
         </button>
         <button
@@ -164,11 +168,11 @@ function CanvasControls({ onFitStart }: { onFitStart: () => void }) {
           onClick={() => void fitView({ padding: 0.12, minZoom: 0.2, maxZoom: 1, duration: 520 })}
         >
           <Icon name="fit" size={17} />
-          <span>Весь путь</span>
+          <span>{t("Весь путь")}</span>
         </button>
         <button type="button" className="canvas-btn canvas-btn--wide" onClick={onFitStart}>
           <Icon name="reset" size={17} />
-          <span>К началу</span>
+          <span>{t("К началу")}</span>
         </button>
       </div>
     </Panel>
@@ -178,18 +182,18 @@ function CanvasControls({ onFitStart }: { onFitStart: () => void }) {
 function CanvasLegend() {
   return (
     <Panel position="top-left" className="canvas-panel">
-      <ul className="canvas-legend" aria-label="Обозначения">
+      <ul className="canvas-legend" aria-label={t("Обозначения")}>
         <li>
           <span className="legend-swatch legend-swatch--course" />
-          Курс
+          {t("Курс")}
         </li>
         <li>
           <span className="legend-swatch legend-swatch--point" />
-          Контрольная точка
+          {t("Контрольная точка")}
         </li>
         <li>
           <span className="legend-swatch legend-swatch--active" />
-          Что пройти дальше
+          {t("Что пройти дальше")}
         </li>
       </ul>
     </Panel>

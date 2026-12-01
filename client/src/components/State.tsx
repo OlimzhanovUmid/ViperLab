@@ -1,8 +1,9 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 import './Common.css';
+import { t } from '../lib/i18n';
 
-export function Loading({ label = 'Загружаем', full = false }: { label?: string; full?: boolean }) {
+export function Loading({ label = t('Загружаем'), full = false }: { label?: string; full?: boolean }) {
   return (
     <div className="state" style={full ? { minHeight: '70vh' } : undefined} role="status" aria-live="polite">
       <span className="spinner" aria-hidden="true" />
@@ -12,7 +13,7 @@ export function Loading({ label = 'Загружаем', full = false }: { label?
 }
 
 export function ErrorState({
-  title = 'Что-то пошло не так',
+  title = t('Что-то пошло не так'),
   text,
   details,
   onRetry,
@@ -38,7 +39,7 @@ export function ErrorState({
       ) : null}
       {onRetry ? (
         <button type="button" className="btn btn--ghost btn--sm" onClick={onRetry}>
-          Попробовать ещё раз
+          {t("Попробовать ещё раз")}
         </button>
       ) : null}
     </div>
@@ -110,7 +111,7 @@ export function ProgressRing({
       className="ring"
       style={{ width: size, height: size, '--ring-size': `${size}px` } as CSSProperties}
       role="img"
-      aria-label={typeof label === 'string' ? label : `Пройдено ${clamped}%`}
+      aria-label={typeof label === 'string' ? label : t('Пройдено {percent}%', { percent: clamped })}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={track} strokeWidth={stroke} />

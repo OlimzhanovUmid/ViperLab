@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 /**
  * Знак ViperLab: гадюка, свернувшаяся в букву V.
  * Рисуется текущим цветом, поэтому работает в обеих темах.
@@ -58,7 +59,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           Viper<span className="logo__word-accent">Lab</span>
         </span>
       ) : null}
-      <span className="sr-only">ViperLab — на главную</span>
+      <span className="sr-only">{t("ViperLab — на главную")}</span>
     </span>
   );
 }

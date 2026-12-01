@@ -1,6 +1,7 @@
 import { MarkerType, type Edge, type EdgeMarker, type Node } from '@xyflow/react';
 import type { CourseSummary, RoadmapPayload } from '../../../shared/api';
 import { countLabel } from './format';
+import { t } from '../lib/i18n';
 
 /**
  * Автоматическая раскладка роадмапа.
@@ -67,7 +68,7 @@ export interface RoadmapLayout {
 
 const SIZE = {
   course: { w: 292, h: 196 },
-  milestone: { w: 252, h: 168 },
+  milestone: { w: 252, h: 188 },
   link: { w: 240, h: 96 },
 };
 const STAGE = { padX: 36, header: 92, padBottom: 56, gap: 104 };
@@ -211,7 +212,12 @@ export function layoutRoadmap(roadmap: RoadmapPayload, options: LayoutOptions): 
           position: { x, y: rowY },
           style: { width: w, height: h },
           zIndex: 1,
-          ariaLabel: `Курс ${courseIndex}. ${item.course.title}: ${countLabel(item.course.lessonCount, 'урок', 'урока', 'уроков')}. Пройдено ${percent}%.`,
+          ariaLabel: t('Курс {index}. {title}: {count}. Пройдено {percent}%.', {
+            index: courseIndex,
+            title: item.course.title,
+            count: countLabel(item.course.lessonCount, 'урок', 'урока', 'уроков'),
+            percent,
+          }),
           data: { kind: 'course', course: item.course, index: courseIndex, status: state, percent },
         });
         row.push({ id: item.id, slug: item.course.slug, cx: x + w / 2, bottom: rowY + h, right: x + w, left: x, midY: rowY + h / 2 });
@@ -227,7 +233,10 @@ export function layoutRoadmap(roadmap: RoadmapPayload, options: LayoutOptions): 
           position: { x, y: rowY },
           style: { width: w, height: h },
           zIndex: 1,
-          ariaLabel: `Контрольная точка. ${item.title}.${item.description ? ` ${item.description}` : ''}`,
+          ariaLabel: t('Контрольная точка. {title}.{description}', {
+            title: item.title,
+            description: item.description ? ` ${item.description}` : '',
+          }),
           data: { kind: 'milestone', title: item.title, description: item.description, href: item.href, status: state },
         });
         row.push({ id: item.id, cx: x + w / 2, bottom: rowY + h, right: x + w, left: x, midY: rowY + h / 2 });
@@ -241,7 +250,7 @@ export function layoutRoadmap(roadmap: RoadmapPayload, options: LayoutOptions): 
       id: `stage-${stage.id}`,
       type: 'stage',
       position: { x: 0, y },
-      ariaLabel: `Этап ${stageIndex + 1}. ${stage.title}`,
+      ariaLabel: t('Этап {index}. {title}', { index: stageIndex + 1, title: stage.title }),
       zIndex: -1,
       draggable: false,
       selectable: false,
@@ -280,7 +289,9 @@ export function layoutRoadmap(roadmap: RoadmapPayload, options: LayoutOptions): 
           type: isLink ? 'link' : 'note',
           position: { x: ex, y: ey },
           style: { width: EXTRA_W, height: h },
-          ariaLabel: isLink ? `${extra.title}. Открывается в новой вкладке` : `Заметка. ${extra.text}`,
+          ariaLabel: isLink
+            ? t('{title}. Открывается в новой вкладке', { title: extra.title })
+            : t('Заметка. {text}', { text: extra.text }),
           zIndex: 1,
           draggable: false,
           selectable: false,

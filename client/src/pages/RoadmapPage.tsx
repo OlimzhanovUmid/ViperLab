@@ -12,6 +12,7 @@ import { layoutRoadmap, MARKER_COLORS, type RoadmapLayout } from '../lib/layout'
 import { useTheme } from '../lib/theme';
 import { doneLessons, useProgress } from '../lib/progress';
 import './Roadmap.css';
+import { isUntranslated, t } from '../lib/i18n';
 
 type ViewMode = 'canvas' | 'list';
 const VIEW_KEY = 'viperlab.roadmap.view';
@@ -31,11 +32,14 @@ const isCourse = (item: { type: string }): item is { type: 'course'; id: string;
 function ProgressRow({ course, value }: { course: CourseSummary; value: number }) {
   return (
     <li>
-      <Link to={`/course/${course.slug}`} className="prow" aria-label={`${course.title}: пройдено ${value}%`}>
+      <Link to={`/course/${course.slug}`} className="prow" aria-label={t('{title}: пройдено {percent}%', { title: course.title, percent: value })}>
         <TintChip tint={course.tint} icon={course.icon} size="sm" />
         <span className="prow__body">
           <span className="prow__top">
-            <span className="prow__title">{course.title}</span>
+            <span className="prow__title">
+              {course.title}
+              {isUntranslated(course.lang) ? <span className="pill">RU</span> : null}
+            </span>
             <span className="prow__value mono">{value}%</span>
           </span>
           <span className="bar" aria-hidden="true">
@@ -87,13 +91,16 @@ function RoadmapList({ roadmap, layout }: { roadmap: RoadmapPayload; layout: Roa
                 const number = courseOffset + seen;
                 return (
                   <li key={item.id}>
-                    <Link to={`/course/${item.course.slug}`} className="rrow" aria-label={`Курс ${number}. ${item.course.title}. Пройдено ${value}%.`}>
+                    <Link to={`/course/${item.course.slug}`} className="rrow" aria-label={t('Курс {number}. {title}. Пройдено {percent}%.', { number, title: item.course.title, percent: value })}>
                       <span className="rrow__index mono" aria-hidden="true">
                         {String(number).padStart(2, '0')}
                       </span>
                       <TintChip tint={item.course.tint} icon={item.course.icon} />
                       <span className="rrow__body">
-                        <span className="rrow__title">{item.course.title}</span>
+                        <span className="rrow__title">
+                          {item.course.title}
+                          {isUntranslated(item.course.lang) ? <span className="pill">RU</span> : null}
+                        </span>
                         <span className="rrow__tagline">{item.course.tagline}</span>
                         <span className="rrow__meta">
                           {countLabel(item.course.lessonCount, 'урок', 'урока', 'уроков')} ·{' '}
@@ -178,13 +185,13 @@ export default function RoadmapPage() {
     }
   };
 
-  if (pending) return <Loading full label="Загружаем роадмап" />;
+  if (pending) return <Loading full label={t("Загружаем роадмап")} />;
   if (error || !data || !layout) {
     return (
       <div className="container section">
         <ErrorState
-          title={error?.status === 503 ? 'Контент не прошёл проверку' : 'Не удалось загрузить роадмап'}
-          text={error?.status === 503 ? 'Сервер запущен, но в папке content/ есть ошибки. Список ниже.' : error?.message}
+          title={error?.status === 503 ? t('Контент не прошёл проверку') : t('Не удалось загрузить роадмап')}
+          text={error?.status === 503 ? t('Сервер запущен, но в папке content/ есть ошибки. Список ниже.') : error?.message}
           details={error?.errors}
           onRetry={reload}
         />
@@ -205,20 +212,20 @@ export default function RoadmapPage() {
         </div>
         <div className="container hero__grid">
           <div className="hero__copy">
-            <p className="eyebrow eyebrow--dot">Бесплатные курсы · без регистрации</p>
+            <p className="eyebrow eyebrow--dot">{t("Бесплатные курсы · без регистрации")}</p>
             <h1 className="hero__title">{data.title}</h1>
             <p className="hero__lede">{data.description}</p>
             <div className="hero__actions">
               {nextCourse ? (
                 <Link className="btn btn--primary" to={`/course/${nextCourse.slug}`}>
-                  <span>{hasProgress ? 'Продолжить путь' : `Начать с «${nextCourse.title}»`}</span>
+                  <span>{hasProgress ? t('Продолжить путь') : t('Начать с «{title}»', { title: nextCourse.title })}</span>
                   <span className="btn__icon">
                     <Icon name="arrowRight" size={18} />
                   </span>
                 </Link>
               ) : null}
               <a className="btn btn--ghost" href="#how">
-                Как заниматься
+                {t("Как заниматься")}
               </a>
             </div>
             <dl className="hero__stats">
@@ -236,14 +243,14 @@ export default function RoadmapPage() {
               </div>
               <div>
                 <dt className="mono">{formatHours(stats.hours)}</dt>
-                <dd>практики и теории</dd>
+                <dd>{t("практики и теории")}</dd>
               </div>
             </dl>
           </div>
           <figure className="hero__art">
             <picture>
               <source srcSet={assetUrl('mascot.webp')} type="image/webp" />
-              <img src={assetUrl('mascot.jpg')} alt="Гадюка в белом халате и очках сидит за ноутбуком с кодом на экране" width={1200} height={1200} />
+              <img src={assetUrl('mascot.jpg')} alt={t("Гадюка в белом халате и очках сидит за ноутбуком с кодом на экране")} width={1200} height={1200} />
             </picture>
           </figure>
         </div>
@@ -253,8 +260,8 @@ export default function RoadmapPage() {
         <div className="bezel">
           <div className="progress">
             <div className="progress__head">
-              <h2 id="progress-title">Ваш прогресс</h2>
-              <p className="muted">Отмечайте пройденные уроки и пункты домашек — всё сохраняется в этом браузере.</p>
+              <h2 id="progress-title">{t("Ваш прогресс")}</h2>
+              <p className="muted">{t("Отмечайте пройденные уроки и пункты домашек — всё сохраняется в этом браузере.")}</p>
             </div>
             <div className="progress__grid">
               <ul className="progress__list">
@@ -264,7 +271,7 @@ export default function RoadmapPage() {
               </ul>
               <div className="progress__ring">
                 <ProgressRing value={overall} size={172} stroke={11} label={`${overall}%`} />
-                <p className="progress__ring-text">{hasProgress ? 'пути пройдено' : 'Путь ещё не начат'}</p>
+                <p className="progress__ring-text">{hasProgress ? t('пути пройдено') : t('Путь ещё не начат')}</p>
               </div>
               <ul className="progress__list">
                 {secondHalf.map((course) => (
@@ -279,25 +286,25 @@ export default function RoadmapPage() {
       <section className="container section" aria-labelledby="map-title">
         <div className="section__head">
           <div>
-            <p className="eyebrow">Карта пути</p>
+            <p className="eyebrow">{t("Карта пути")}</p>
             <h2 id="map-title">
               {countLabel(data.stages.length, 'этап', 'этапа', 'этапов')}
               {finalPoint ? (
                 <>
                   {' '}
-                  до точки «<span className="accent-text">{finalPoint.title}</span>»
+                  {t('до точки «')}<span className="accent-text">{finalPoint.title}</span>{t('»')}
                 </>
               ) : null}
             </h2>
           </div>
-          <div className="segmented" role="group" aria-label="Вид роадмапа">
+          <div className="segmented" role="group" aria-label={t("Вид роадмапа")}>
             <button type="button" aria-pressed={view === 'canvas'} onClick={() => changeView('canvas')}>
               <Icon name="map" size={17} />
-              Полотно
+              {t("Полотно")}
             </button>
             <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')}>
               <Icon name="list" size={17} />
-              Списком
+              {t("Списком")}
             </button>
           </div>
         </div>
@@ -305,8 +312,8 @@ export default function RoadmapPage() {
           <>
             <RoadmapCanvas nodes={layout.nodes} edges={layout.edges} />
             <p className="map-hint muted">
-              <Icon name="info" size={16} /> Перетаскивайте полотно, чтобы двигаться по карте. <kbd>Ctrl</kbd> + колесо — масштаб. Нажмите на
-              курс, чтобы открыть его.
+              <Icon name="info" size={16} /> {t('Перетаскивайте полотно, чтобы двигаться по карте.')} <kbd>Ctrl</kbd> +{' '}
+              {t('колесо — масштаб. Нажмите на курс, чтобы открыть его.')}
             </p>
           </>
         ) : (
@@ -317,9 +324,9 @@ export default function RoadmapPage() {
       <section className="container section" id="courses" aria-labelledby="courses-title">
         <div className="section__head">
           <div>
-            <p className="eyebrow">Программа</p>
+            <p className="eyebrow">{t("Программа")}</p>
             <h2 id="courses-title">
-              {countLabel(stats.courses, 'курс', 'курса', 'курсов')} — по порядку, без перескакиваний
+              {countLabel(stats.courses, 'курс', 'курса', 'курсов')} — {t('по порядку, без перескакиваний')}
             </h2>
           </div>
         </div>
@@ -329,9 +336,12 @@ export default function RoadmapPage() {
               <Link to={`/course/${course.slug}`} className="ccard">
                 <div className="ccard__top">
                   <TintChip tint={course.tint} icon={course.icon} />
-                  <span className="pill">{LEVEL_LABEL[course.level]}</span>
+                  <span className="pill">{t(LEVEL_LABEL[course.level])}</span>
                 </div>
-                <h3 className="ccard__title">{course.title}</h3>
+                <h3 className="ccard__title">
+                  {course.title}
+                  {isUntranslated(course.lang) ? <span className="pill">RU</span> : null}
+                </h3>
                 <p className="ccard__tagline">{course.tagline}</p>
                 <p className="ccard__meta">
                   {countLabel(course.lessonCount, 'урок', 'урока', 'уроков')} · {countLabel(course.homeworkCount, 'домашка', 'домашки', 'домашек')} ·{' '}
@@ -341,7 +351,7 @@ export default function RoadmapPage() {
                   <span className="bar__fill" style={{ width: `${coursePercent(course.slug)}%` }} />
                 </span>
                 <span className="ccard__go">
-                  {coursePercent(course.slug) >= 100 ? 'Пройден' : coursePercent(course.slug) > 0 ? 'Продолжить' : 'Открыть курс'}
+                  {coursePercent(course.slug) >= 100 ? t('Пройден') : coursePercent(course.slug) > 0 ? t('Продолжить') : t('Открыть курс')}
                   <Icon name="arrowRight" size={18} />
                 </span>
               </Link>
@@ -353,27 +363,26 @@ export default function RoadmapPage() {
       <section className="container section" id="how" aria-labelledby="how-title">
         <div className="section__head">
           <div>
-            <p className="eyebrow">Как заниматься</p>
-            <h2 id="how-title">Три правила, которые работают</h2>
+            <p className="eyebrow">{t("Как заниматься")}</p>
+            <h2 id="how-title">{t("Три правила, которые работают")}</h2>
           </div>
         </div>
         <ol className="how">
           <li className="how__card">
             <span className="how__index mono">01</span>
-            <h3>Идите по этапам</h3>
-            <p>Каждый курс опирается на предыдущий. Не перескакивайте: если что-то забудется, вернитесь на карту и повторите урок.</p>
+            <h3>{t("Идите по этапам")}</h3>
+            <p>{t("Каждый курс опирается на предыдущий. Не перескакивайте: если что-то забудется, вернитесь на карту и повторите урок.")}</p>
           </li>
           <li className="how__card">
             <span className="how__index mono">02</span>
-            <h3>Делайте домашки руками</h3>
-            <p>Урок без домашки — это прочитанное, а не умеемое. В каждом курсе есть задания и итоговый проект, который можно показать.</p>
+            <h3>{t("Делайте домашки руками")}</h3>
+            <p>{t("Урок без домашки — это прочитанное, а не умеемое. В каждом курсе есть задания и итоговый проект, который можно показать.")}</p>
           </li>
           <li className="how__card how__card--wide">
             <span className="how__index mono">03</span>
-            <h3>Нейросеть — ментор, а не автор</h3>
+            <h3>{t("Нейросеть — ментор, а не автор")}</h3>
             <p>
-              Сначала напишите код сами. Застряли — попросите объяснить ошибку, показать похожий пример или проверить ваш вариант. Код, написанный
-              за вас, не учит.
+              {t("Сначала напишите код сами. Застряли — попросите объяснить ошибку, показать похожий пример или проверить ваш вариант. Код, написанный за вас, не учит.")}
             </p>
           </li>
         </ol>
@@ -382,13 +391,13 @@ export default function RoadmapPage() {
       <section className="band">
         <div className="container band__inner">
           <div>
-            <p className="eyebrow band__eyebrow">Начало пути</p>
-            <h2 className="band__title">Готовы сделать первый шаг?</h2>
-            <p className="band__text">Уроки и домашние задания открыты всем. Прогресс отмечается в один клик и никуда не теряется.</p>
+            <p className="eyebrow band__eyebrow">{t("Начало пути")}</p>
+            <h2 className="band__title">{t("Готовы сделать первый шаг?")}</h2>
+            <p className="band__text">{t("Уроки и домашние задания открыты всем. Прогресс отмечается в один клик и никуда не теряется.")}</p>
           </div>
           {nextCourse ? (
             <Link className="btn band__btn" to={`/course/${nextCourse.slug}`}>
-              <span>{hasProgress ? 'Продолжить' : 'Открыть первый курс'}</span>
+              <span>{hasProgress ? t('Продолжить') : t('Открыть первый курс')}</span>
               <span className="btn__icon">
                 <Icon name="arrowRight" size={18} />
               </span>
