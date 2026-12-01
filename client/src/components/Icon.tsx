@@ -2,6 +2,7 @@ import type { ReactNode, SVGProps } from 'react';
 import type { IconId, ResourceType } from '../../../shared/schema';
 
 export type IconName =
+  | 'server'
   | IconId
   | 'arrowRight'
   | 'arrowLeft'
@@ -82,6 +83,13 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="m12 3.5 9 4.8-9 4.8-9-4.8z" />
       <path d="m3.5 12.3 8.5 4.5 8.5-4.5" />
       <path d="m3.5 16.6 8.5 4.5 8.5-4.5" />
+    </>
+  ),
+  server: (
+    <>
+      <rect x="3.5" y="4" width="17" height="7" rx="2" />
+      <rect x="3.5" y="13" width="17" height="7" rx="2" />
+      <path d="M7 7.5h.01M7 16.5h.01" />
     </>
   ),
   lock: (

@@ -12,7 +12,8 @@ import {
   searchIndex,
   sitePayload,
 } from './content/catalog.js';
-import { loadContent, type ContentData, type LoadResult } from './content/loader.js';
+import { loadContent, resolveLocale, type ContentData, type LoadResult } from './content/loader.js';
+import { DEFAULT_LANG } from '../shared/schema.js';
 
 /**
  * ViperLab API: читает content/, проверяет его и отдаёт клиенту.
@@ -48,12 +49,21 @@ const CONTENT_SECURITY_POLICY =
 
 let pending: Promise<LoadResult> | null = null;
 let lastWarnings: string[] = [];
+/** Языки, у которых есть папка в content/. Нужны синхронно, чтобы понять адрес вида /api/uz/roadmap. */
+let locales = new Set<string>([DEFAULT_LANG]);
+/** Первая загрузка закончилась. Пока она идёт, любой префикс языка пропускаем — ответ вернёт content(). */
+let loaded = false;
+/** Загрузка закончилась, но контент не прошёл проверку: языки неизвестны, префикс тоже пропускаем. */
+let broken = false;
 
 function report(result: LoadResult): void {
+  loaded = true;
+  broken = !result.ok;
   if (result.ok) {
     const { roadmap, courses } = result.data;
     const lessons = courses.reduce((sum, course) => sum + course.lessons.length, 0);
-    console.log(`[content] ок: ${courses.length} курсов, ${lessons} уроков, роадмап «${roadmap.title}»`);
+    console.log(`[content] ок: ${courses.length} курсов, ${lessons} уроков, роадмап «${roadmap.title}», языки: ${result.data.locales.join(', ')}`);
+    locales = new Set(result.data.locales);
   } else {
     console.error(`[content] ${result.errors.length} ошибок:`);
     for (const error of result.errors) console.error(`  - ${error}`);
@@ -94,9 +104,10 @@ if (!isProduction) {
   }
 }
 
-async function content(res: Response): Promise<ContentData | null> {
+/** Данные для языка; при сломанном контенте отвечает 503 и возвращает null. */
+async function content(res: Response, lang: string = DEFAULT_LANG): Promise<ContentData | null> {
   const result = await load();
-  if (result.ok) return result.data;
+  if (result.ok) return resolveLocale(result.data, lang);
   res.status(503).json({ error: 'Контент не прошёл проверку', errors: result.errors, warnings: result.warnings });
   return null;
 }
@@ -107,13 +118,24 @@ const app = express();
 app.disable('x-powered-by');
 app.use(compression());
 
+// Язык в адресе: /api/uz/roadmap — тот же ответ на узбекском. Префикс языка снимаем,
+// а /api оставляем: остальные обработчики остаются общими для всех языков.
+app.use((req, res, next) => {
+  const match = /^\/api\/([a-z]{2}(?:-[a-z]{2})?)(?=\/|$)/.exec(req.url);
+  if (match && (locales.has(match[1]) || !loaded || broken)) {
+    res.locals.lang = match[1];
+    req.url = `/api${req.url.slice(match[0].length) || '/'}`;
+  }
+  next();
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
 
 app.get('/api/roadmap', async (_req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (data) res.set('Cache-Control', 'no-cache').json({ ...roadmapPayload(data), warnings: lastWarnings });
   } catch (error) {
     next(error);
@@ -122,7 +144,7 @@ app.get('/api/roadmap', async (_req, res, next) => {
 
 app.get('/api/site', async (_req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (data) res.set('Cache-Control', 'no-cache').json({ site: sitePayload(data) });
   } catch (error) {
     next(error);
@@ -131,7 +153,7 @@ app.get('/api/site', async (_req, res, next) => {
 
 app.get('/api/search', async (_req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (data) res.set('Cache-Control', 'no-cache').json({ entries: searchIndex(data) });
   } catch (error) {
     next(error);
@@ -140,7 +162,7 @@ app.get('/api/search', async (_req, res, next) => {
 
 app.get('/api/courses', async (_req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (data) res.set('Cache-Control', 'no-cache').json({ courses: data.courses.map(courseSummary) });
   } catch (error) {
     next(error);
@@ -149,7 +171,7 @@ app.get('/api/courses', async (_req, res, next) => {
 
 app.get('/api/courses/:slug', async (req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (!data) return;
     const course = data.courses.find((item) => item.slug === req.params.slug);
     if (!course) {
@@ -164,7 +186,7 @@ app.get('/api/courses/:slug', async (req, res, next) => {
 
 app.get('/api/courses/:slug/lessons/:lesson', async (req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (!data) return;
     const course = data.courses.find((item) => item.slug === req.params.slug);
     const lesson = course?.lessons.find((item) => item.slug === req.params.lesson);
@@ -180,7 +202,7 @@ app.get('/api/courses/:slug/lessons/:lesson', async (req, res, next) => {
 
 app.get('/api/courses/:slug/homework/:homework', async (req, res, next) => {
   try {
-    const data = await content(res);
+    const data = await content(res, res.locals.lang ?? DEFAULT_LANG);
     if (!data) return;
     const course = data.courses.find((item) => item.slug === req.params.slug);
     const homework = course?.homework.find((item) => item.slug === req.params.homework);

@@ -35,6 +35,7 @@ export function lessonSummary(lesson: LoadedLesson): LessonSummary {
     duration: lesson.meta.duration,
     tags: lesson.meta.tags,
     hasHomework: lesson.homework !== null,
+    lang: lesson.lang,
   };
 }
 
@@ -46,6 +47,7 @@ export function homeworkSummary(homework: LoadedHomework): HomeworkSummary {
     difficulty: homework.meta.difficulty,
     estimate: homework.meta.estimate,
     lessonSlug: homework.lessonSlug,
+    lang: homework.lang,
   };
 }
 
@@ -67,6 +69,7 @@ export function courseSummary(course: LoadedCourse): CourseSummary {
     homeworkCount: allHomework.length,
     durationMinutes,
     youWillBuild: course.meta.youWillBuild,
+    lang: course.lang,
   };
 }
 
@@ -106,11 +109,12 @@ export function roadmapPayload(data: ContentData): RoadmapPayload {
       homework: courses.reduce((sum, item) => sum + (item.type === 'course' ? item.course.homeworkCount : 0), 0),
       hours: courses.reduce((sum, item) => sum + (item.type === 'course' ? item.course.hours : 0), 0),
     },
+    locales: data.locales,
   };
 }
 
 export function sitePayload(data: ContentData): SitePayload {
-  return data.site;
+  return { ...data.site, locales: data.locales };
 }
 
 export function coursePayload(course: LoadedCourse): CoursePayload {
@@ -147,8 +151,15 @@ export function homeworkPayload(course: LoadedCourse, homework: LoadedHomework):
   };
 }
 
+/** Служебные слова в индексе поиска — на языке сайта: по ним ищут «курс» или «uy vazifasi». */
+const SEARCH_LABELS: Record<string, { course: string; homework: string; project: string; homeworkOf: string }> = {
+  ru: { course: 'курс', homework: 'домашнее задание', project: 'проект', homeworkOf: 'Домашнее задание к уроку «{title}»' },
+  uz: { course: 'kurs', homework: 'uy vazifasi', project: 'loyiha', homeworkOf: '«{title}» darsining uy vazifasi' },
+};
+
 export function searchIndex(data: ContentData): SearchEntry[] {
   const entries: SearchEntry[] = [];
+  const labels = SEARCH_LABELS[data.lang] ?? SEARCH_LABELS.ru;
   for (const course of data.courses) {
     const courseTitle = course.meta.title;
     entries.push({
@@ -158,7 +169,7 @@ export function searchIndex(data: ContentData): SearchEntry[] {
       slug: course.slug,
       title: course.meta.title,
       summary: course.meta.tagline,
-      tags: [course.meta.level, 'курс'],
+      tags: [course.meta.level, labels.course],
       text: markdownToText(course.meta.description, 600),
     });
     for (const lesson of course.lessons) {
@@ -181,8 +192,8 @@ export function searchIndex(data: ContentData): SearchEntry[] {
           slug: lesson.homework.slug,
           lessonSlug: lesson.slug,
           title: lesson.homework.meta.title,
-          summary: lesson.homework.meta.summary ?? `Домашнее задание к уроку «${lesson.meta.title}»`,
-          tags: ['домашнее задание', ...lesson.meta.tags],
+          summary: lesson.homework.meta.summary ?? labels.homeworkOf.replace('{title}', lesson.meta.title),
+          tags: [labels.homework, ...lesson.meta.tags],
           text: markdownToText(lesson.homework.body, 800),
         });
       }
@@ -196,7 +207,7 @@ export function searchIndex(data: ContentData): SearchEntry[] {
         lessonSlug: null,
         title: item.meta.title,
         summary: item.meta.summary ?? '',
-        tags: ['домашнее задание', 'проект'],
+        tags: [labels.homework, labels.project],
         text: markdownToText(item.body, 800),
       });
     }

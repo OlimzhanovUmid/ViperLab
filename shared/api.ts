@@ -16,6 +16,8 @@ export interface CourseSummary {
   homeworkCount: number;
   durationMinutes: number;
   youWillBuild: string[];
+  /** Язык текста карточки: если перевода нет — язык оригинала. */
+  lang: string;
 }
 
 export type RoadmapNode =
@@ -48,6 +50,8 @@ export interface RoadmapPayload {
   stages: RoadmapStage[];
   extras: RoadmapExtra[];
   stats: RoadmapStats;
+  /** Языки сайта; первый — основной. */
+  locales: string[];
 }
 
 export interface LessonSummary {
@@ -58,6 +62,8 @@ export interface LessonSummary {
   duration: number;
   tags: string[];
   hasHomework: boolean;
+  /** Язык текста: если перевода нет — язык оригинала. */
+  lang: string;
 }
 
 export interface HomeworkSummary {
@@ -67,6 +73,8 @@ export interface HomeworkSummary {
   difficulty: Difficulty;
   estimate: number;
   lessonSlug: string | null;
+  /** Язык текста: если перевода нет — язык оригинала. */
+  lang: string;
 }
 
 export interface CoursePayload extends CourseSummary {
@@ -112,4 +120,6 @@ export interface SitePayload {
   name: string;
   tagline: string;
   contacts: { title: string; url: string }[];
+  /** Языки сайта; первый — основной. */
+  locales: string[];
 }

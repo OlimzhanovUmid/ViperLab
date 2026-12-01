@@ -6,7 +6,7 @@ import { z } from 'zod';
  */
 
 export const TINTS = ['mint', 'sky', 'lilac', 'amber', 'coral', 'teal', 'rose', 'sand'] as const;
-export const ICONS = ['layout', 'braces', 'git', 'component', 'type', 'palette', 'bolt', 'layers', 'lock'] as const;
+export const ICONS = ['layout', 'braces', 'git', 'component', 'type', 'palette', 'bolt', 'layers', 'lock', 'server'] as const;
 export const LEVELS = ['starter', 'core', 'pro'] as const;
 export const RESOURCE_TYPES = ['docs', 'article', 'video', 'course', 'playground', 'tutorial', 'tool', 'book'] as const;
 export const DIFFICULTIES = ['easy', 'normal', 'hard'] as const;
@@ -188,3 +188,54 @@ export const siteSchema = z.object({
     .default([]),
 });
 export type SiteMeta = z.infer<typeof siteSchema>;
+
+/**
+ * Языки сайта. Основной — content/: его адреса без префикса. Остальные лежат в content/<код>/:
+ * две буквы, необязательный регион (uz, en, kk). Файлов перевода может не быть — тогда берётся оригинал.
+ */
+export const DEFAULT_LANG = 'ru';
+export const LOCALE_PATTERN = /^[a-z]{2}(?:-[a-z]{2})?$/;
+
+/** Перевод карточки курса: только текстовые поля, остальные берутся из оригинала. */
+export const courseTranslationSchema = courseSchema
+  .pick({ title: true, tagline: true, description: true, youWillBuild: true })
+  .partial()
+  .refine((value) => Object.values(value).some((field) => field !== undefined), {
+    message: 'В переводе course.json должен быть хотя бы один из полей title, tagline, description, youWillBuild',
+  });
+export type CourseTranslation = z.infer<typeof courseTranslationSchema>;
+
+/** Перевод site.json: имя остаётся, переводятся подпись и названия контактов. */
+export const siteTranslationSchema = siteSchema.partial();
+export type SiteTranslation = z.infer<typeof siteTranslationSchema>;
+
+/**
+ * Перевод roadmap.json. Этапы найдутся по id, контрольные точки — по порядку внутри этапа,
+ * справочники (extras) — по порядку. Адреса не переводятся и в файле перевода не нужны.
+ */
+export const roadmapTranslationSchema = z.object({
+  title: text('title', 80).optional(),
+  shortTitle: text('shortTitle', 40).optional(),
+  description: text('description', 1000).optional(),
+  stages: z
+    .array(
+      z.object({
+        id: z.string(),
+        title: text('title (этапа)', 60).optional(),
+        description: text('description (этапа)', 300).optional(),
+        milestones: z
+          .array(
+            z.object({
+              title: text('title (контрольная точка)', 80),
+              description: z.string().trim().max(240, { error: () => tooLong('description', 240) }).optional(),
+            }),
+          )
+          .default([]),
+      }),
+    )
+    .default([]),
+  extras: z
+    .array(z.object({ title: text('title', 80).optional(), note: z.string().trim().max(120).optional(), text: text('text', 240).optional() }))
+    .default([]),
+});
+export type RoadmapTranslation = z.infer<typeof roadmapTranslationSchema>;
