@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run content:check
+      - run: npm run translations:check
       # Проект-сайт лежит в /<имя-репозитория>/, поэтому базовый адрес сборки зависит от имени.
       - name: Build the static site
         run: npm run build:static -- --base="${{ github.event.repository.name }}"
